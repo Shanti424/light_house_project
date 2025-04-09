@@ -4,6 +4,7 @@
 
 - Samagata Banerjee
 - Shanti Tamang
+- Surya Dev Singh
 
 ## How to Initialize and Run the App
 
