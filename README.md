@@ -6,7 +6,7 @@
 - Samagata Banerjee
 - Samundra Raj Nepal
 - Shanti Tamang
-- Surya Dev Singh
+- Surya Dev Singh (singh61012660@gmail.com)
 
 ## How to Initialize and Run the App
 
