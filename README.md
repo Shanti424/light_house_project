@@ -4,7 +4,7 @@
 
 
 - Samagata Banerjee (samagatabanerjee11@gmail.com)
-- Samundra Raj Nepal
+- Samundra Raj Nepal (samundranepal001@gmail.com)
 - Shanti Tamang  (shantitamang424@gmail.com)
 - Surya Dev Singh (singh61012660@gmail.com)
 
