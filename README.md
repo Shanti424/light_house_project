@@ -2,7 +2,9 @@
 
 ## Team Members
 
+
 - Samagata Banerjee
+- Samundra Raj Nepal
 - Shanti Tamang
 - Surya Dev Singh
 
