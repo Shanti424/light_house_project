@@ -3,6 +3,7 @@
 ## Team Members
 
 - Samagata Banerjee
+- Shanti Tamang
 
 ## How to Initialize and Run the App
 
