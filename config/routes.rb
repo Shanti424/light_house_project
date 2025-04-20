@@ -10,4 +10,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  root to: redirect('/lighthouse')
+  get 'lighthouse', to: 'lighthouse#index', as: 'lighthouse'
 end
