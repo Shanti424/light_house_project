@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-body">
+      <h2 class="card-title mb-3"><%= @lighthouse.name %></h2>
+
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Beacon Range:</strong> <%= @lighthouse.beacon_range %> meters</p>
+          <p><strong>Height:</strong> <%= @lighthouse.height %> feet</p>
+          <p><strong>Price:</strong> $<%= number_with_delimiter(@lighthouse.price) %></p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Power Source:</strong> <%= @lighthouse.power_source %></p>
+          <p><strong>Living Quarters:</strong> <%= @lighthouse.living_quarters ? "Yes" : "No" %></p>
+        </div>
+      </div>
+
+      <p class="mt-3"><strong>Description:</strong><br><%= simple_format(@lighthouse.description) %></p>
+
+      <div class="mt-4 d-flex justify-content-between">
+        <%= link_to 'Edit', edit_lighthouse_path(@lighthouse), class: "btn btn-warning" %>
+            <%= link_to 'Back to All Lighthouses', lighthouses_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>
