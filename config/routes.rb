@@ -12,12 +12,14 @@ Rails.application.routes.draw do
   get 'lighthouse', to: 'lighthouse#index', as: 'lighthouse'
   get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
 
-  # Cart system
-  resource :cart, only: [:show] do
-    post :checkout   # POST /cart/checkout → carts#checkout
-  end
-  resources :cart_items, only: [:create, :destroy]
+  # Cart routes (replacing: resource :cart)
+  get  'cart',          to: 'carts#show',     as: 'cart'
+  post 'cart/checkout', to: 'carts#checkout', as: 'checkout_cart'
 
-  # Orders
-  resources :orders, only: [:show]  # GET /orders/:id → orders#show
+  # Cart items routes (replacing: resources :cart_items)
+  post   'cart_items',      to: 'cart_items#create',  as: 'cart_items'
+  delete 'cart_items/:id',  to: 'cart_items#destroy', as: 'cart_item'
+
+  # Orders (replacing: resources :orders)
+  get 'orders/:id', to: 'orders#show', as: 'order'
 end
