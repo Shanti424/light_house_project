@@ -9,6 +9,10 @@ class LighthousesController < ApplicationController
     render :index
   end
 
+  def show
+    render :show
+  end
+
   def new
     @lighthouse = current_vendor.lighthouses.build
     render :new
