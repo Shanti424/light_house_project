@@ -21,5 +21,6 @@ Rails.application.routes.draw do
   delete 'cart_items/:id',  to: 'cart_items#destroy', as: 'cart_item'
 
   # Orders (replacing: resources :orders)
+  get 'orders',      to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
 end
