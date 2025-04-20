@@ -1,14 +1,5 @@
 # frozen_string_literal: true
 
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
 Lighthouse.create!([
   {
     name: "Cape Hatteras Lighthouse",
@@ -20,7 +11,7 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/hatteras.jpg"
+    image_url: "Lighthouse_1.png"
   },
   {
     name: "Portland Head Light",
@@ -32,7 +23,7 @@ Lighthouse.create!([
     power_source: "electric",
     living_quarters: false,
     foghorn_equiptted: true,
-    image_url: "https://example.com/portland.jpg"
+    image_url: "Lighthouse_1.png"
   },
   {
     name: "Ponce de Leon Inlet Lighthouse",
@@ -44,7 +35,7 @@ Lighthouse.create!([
     power_source: "gas",
     living_quarters: true,
     foghorn_equiptted: false,
-    image_url: "https://example.com/ponce.jpg"
+    image_url: "Lighthouse_1.png"
   },
   {
     name: "Split Rock Lighthouse",
@@ -56,6 +47,6 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/splitrock.jpg"
+    image_url: "Lighthouse_1.png"
   }
 ])
