@@ -75,7 +75,8 @@
       <% end %>
 
       <% if user_signed_in? %>
-      <%= link_to "🛒 Cart", cart_path, class: "btn btn-outline-primary ms-2" %>
+      <% cart_count = current_user.cart.cart_items.sum(:quantity) %>
+      <%= link_to "🛒 Cart (#{cart_count})", cart_path, class: "nav-link" %>
       <% end %>
 
 
