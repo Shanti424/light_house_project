@@ -17,8 +17,8 @@ Rails.application.routes.draw do
   get '/lighthouses/new', to: 'lighthouses#new', as: 'new_lighthouse'
   post '/lighthouses', to: 'lighthouses#create'
   # get '/lighthouses/:id', to: 'lighthouses#show', as: 'lighthouse'
-  # get '/lighthouses/:id/edit', to: 'lighthouses#edit', as: 'edit_lighthouse'
-  # patch '/lighthouses/:id', to: 'lighthouses#update'
-  # put '/lighthouses/:id', to: 'lighthouses#update'
+  get '/lighthouses/:id/edit', to: 'lighthouses#edit', as: 'edit_lighthouse'
+  patch '/lighthouses/:id', to: 'lighthouses#update'
+  put '/lighthouses/:id', to: 'lighthouses#update'
   # delete '/lighthouses/:id', to: 'lighthouses#destroy'
 end

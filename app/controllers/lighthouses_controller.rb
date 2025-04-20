@@ -14,12 +14,24 @@ class LighthousesController < ApplicationController
     render :new
   end
 
+  def edit
+    render :edit
+  end
+
   def create
     @lighthouse = current_vendor.lighthouses.build(lighthouse_params)
     if @lighthouse.save
       redirect_to vendor_url, notice: 'Lighthouse created successfully.'
     else
       render :new
+    end
+  end
+
+  def update
+    if @lighthouse.update(lighthouse_params)
+      redirect_to vendor_url, notice: 'Lighthouse updated successfully.'
+    else
+      render :edit
     end
   end
 
