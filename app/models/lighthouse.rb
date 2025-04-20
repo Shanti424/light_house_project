@@ -1,7 +1,10 @@
+
+# frozen_string_literal: true
+
+
 # == Schema Information
 #
-# Table name: lighthouses
-#
+
 #  id                :bigint           not null, primary key
 #  address           :string
 #  beacon_range      :integer
@@ -17,4 +20,7 @@
 #  updated_at        :datetime         not null
 #
 class Lighthouse < ApplicationRecord
+  belongs_to :vendor
+
+  validates :name, :price, :power_source, :beacon_range, presence: true
 end

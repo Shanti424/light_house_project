@@ -9,6 +9,20 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+Lighthouse.destroy_all
+Vendor.destroy_all
+
+surya = Vendor.create!(email: 'surya@example.com', password: 'password123', password_confirmation: 'password123')
+shanti = Vendor.create!(email: 'shanti@example.com', password: 'secure_password',
+                        password_confirmation: 'secure_password')
+# Create a vendor
+vendor = Vendor.create!(
+  email:                 'vendor1@example.com',
+  password:              'password123',
+  password_confirmation: 'password123'
+)
+
 Lighthouse.create!([
   {
     name: "Cape Hatteras Lighthouse",
@@ -20,7 +34,8 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/hatteras.jpg"
+    image_url: "https://example.com/hatteras.jpg",
+    vendor:          vendor
   },
   {
     name: "Portland Head Light",
@@ -32,7 +47,8 @@ Lighthouse.create!([
     power_source: "electric",
     living_quarters: false,
     foghorn_equiptted: true,
-    image_url: "https://example.com/portland.jpg"
+    image_url: "https://example.com/portland.jpg",
+    vendor:          vendor
   },
   {
     name: "Ponce de Leon Inlet Lighthouse",
@@ -44,7 +60,8 @@ Lighthouse.create!([
     power_source: "gas",
     living_quarters: true,
     foghorn_equiptted: false,
-    image_url: "https://example.com/ponce.jpg"
+    image_url: "https://example.com/ponce.jpg",
+    vendor:          vendor
   },
   {
     name: "Split Rock Lighthouse",
@@ -56,6 +73,8 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/splitrock.jpg"
+    image_url: "https://example.com/splitrock.jpg",
+    vendor:          vendor
   }
 ])
+
