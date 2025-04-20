@@ -50,3 +50,13 @@ Lighthouse.create!([
     image_url: "Lighthouse_1.png"
   }
 ])
+
+user1 = User.create!(
+  email:    'bob@email.com',
+  password: 'password'
+)
+ 
+user2 = User.create!(
+  email:    'alice@email.com',
+  password: 'password'
+)
