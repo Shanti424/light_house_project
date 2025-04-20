@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  get 'orders/show'
   # Devise authentication
   devise_for :users
 
@@ -13,7 +12,12 @@ Rails.application.routes.draw do
   get 'lighthouse', to: 'lighthouse#index', as: 'lighthouse'
   get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
 
-  # Cart routes
-  resource :cart, only: [:show]                      # singular resource: /cart
-  resources :cart_items, only: [:create, :destroy]   # RESTful routes for cart items
+  # Cart system
+  resource :cart, only: [:show] do
+    post :checkout   # POST /cart/checkout → carts#checkout
+  end
+  resources :cart_items, only: [:create, :destroy]
+
+  # Orders
+  resources :orders, only: [:show]  # GET /orders/:id → orders#show
 end

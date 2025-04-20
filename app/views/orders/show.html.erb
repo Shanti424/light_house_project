@@ -1,2 +1,12 @@
-<h1>Orders#show</h1>
-<p>Find me in app/views/orders/show.html.erb</p>
+<h1>Order Confirmation</h1>
+
+<p>Thank you for your purchase!</p>
+<p><strong>Total Price:</strong> $<%= @order.total_price %></p>
+
+<ul class="list-group">
+  <% @order.order_items.includes(:lighthouse).each do |item| %>
+    <li class="list-group-item">
+      <%= item.lighthouse.name %> – Quantity: <%= item.quantity %>
+    </li>
+  <% end %>
+</ul>
