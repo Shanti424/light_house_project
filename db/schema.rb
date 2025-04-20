@@ -10,7 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_20_185945) do
+
+ActiveRecord::Schema[7.1].define(version: 2025_04_20_184407) do
+
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -45,15 +47,20 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_20_185945) do
   create_table "lighthouses", force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.integer "price"
+    t.string "address"
+    t.decimal "price"
     t.integer "height"
     t.integer "beacon_range"
     t.string "power_source"
     t.boolean "living_quarters"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+
     t.bigint "vendor_id", null: false
     t.index ["vendor_id"], name: "index_lighthouses_on_vendor_id"
+    t.boolean "foghorn_equiptted"
+    t.string "image_url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+
   end
 
   create_table "users", force: :cascade do |t|

@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get 'up' => 'rails/health#show', as: :rails_health_check
 
+
   # resources :lighthouses
 
   # root to: 'lighthouses#index'
@@ -21,4 +22,9 @@ Rails.application.routes.draw do
   # patch '/lighthouses/:id', to: 'lighthouses#update'
   # put '/lighthouses/:id', to: 'lighthouses#update'
   # delete '/lighthouses/:id', to: 'lighthouses#destroy'
+  # Defines the root path route ("/")
+  # root "posts#index"
+  root to: redirect('/lighthouse')
+  get 'lighthouse', to: 'lighthouse#index', as: 'lighthouse'
+
 end
