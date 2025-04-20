@@ -11,7 +11,6 @@ class LighthousesController < ApplicationController
 
   def new
     @lighthouse = current_vendor.lighthouses.build
-    render :new
   end
 
   def create
