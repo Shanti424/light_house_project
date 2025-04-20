@@ -74,6 +74,10 @@
         <button class="btn btn-outline-success" type="submit">Search</button>
       <% end %>
 
+      <% if user_signed_in? %>
+      <%= link_to "🛒 Cart", cart_path, class: "btn btn-outline-primary ms-2" %>
+      <% end %>
+
 
        <% if user_signed_in? %>
          

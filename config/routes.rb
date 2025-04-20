@@ -1,17 +1,18 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  # Devise authentication
   devise_for :users
 
+  # Health check
   get 'up' => 'rails/health#show', as: :rails_health_check
 
   # Root and Lighthouse index
   root to: redirect('/lighthouse')
   get 'lighthouse', to: 'lighthouse#index', as: 'lighthouse'
-
-  # Search route
   get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
 
-  # Cart
-  post 'cart/add', to: 'cart#add', as: 'cart_add'
+  # Cart routes
+  resource :cart, only: [:show]                      # singular resource: /cart
+  resources :cart_items, only: [:create, :destroy]   # RESTful routes for cart items
 end
