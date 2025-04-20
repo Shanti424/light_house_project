@@ -4,8 +4,14 @@
   <ul class="list-group">
     <% @cart_items.each do |item| %>
       <li class="list-group-item d-flex justify-content-between align-items-center">
-        <%= item.lighthouse.name %> - Quantity: <%= item.quantity %>
-        <%= button_to "Remove", cart_item_path(item), method: :delete, class: "btn btn-sm btn-danger" %>
+        <div>
+          <strong><%= item.lighthouse.name %></strong>  
+          – Quantity: <%= item.quantity %>
+        </div>
+        <div class="btn-group">
+          <%= link_to "Details", lighthouse_path(item.lighthouse), class: "btn btn-outline-info btn-sm" %>
+          <%= button_to "Remove", cart_item_path(item), method: :delete, class: "btn btn-sm btn-danger" %>
+        </div>
       </li>
     <% end %>
   </ul>
