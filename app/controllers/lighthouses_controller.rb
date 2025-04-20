@@ -9,9 +9,17 @@ class LighthousesController < ApplicationController
     render :index
   end
 
+  def show
+    render :show
+  end
+
   def new
     @lighthouse = current_vendor.lighthouses.build
     render :new
+  end
+
+  def edit
+    render :edit
   end
 
   def create
@@ -21,6 +29,19 @@ class LighthousesController < ApplicationController
     else
       render :new
     end
+  end
+
+  def update
+    if @lighthouse.update(lighthouse_params)
+      redirect_to vendor_url, notice: 'Lighthouse updated successfully.'
+    else
+      render :edit
+    end
+  end
+
+  def destroy
+    @lighthouse.destroy
+    redirect_to vendor_url, notice: 'Lighthouse deleted.'
   end
 
   private
