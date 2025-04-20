@@ -9,20 +9,6 @@ class LighthousesController < ApplicationController
     render :index
   end
 
-  def new
-    @lighthouse = current_vendor.lighthouses.build
-    render :new
-  end
-
-  def create
-    @lighthouse = current_vendor.lighthouses.build(lighthouse_params)
-    if @lighthouse.save
-      redirect_to vendor_url, notice: 'Lighthouse created successfully.'
-    else
-      render :new
-    end
-  end
-
   private
 
   def set_lighthouse
