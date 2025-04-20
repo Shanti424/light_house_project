@@ -35,6 +35,11 @@ class LighthousesController < ApplicationController
     end
   end
 
+  def destroy
+    @lighthouse.destroy
+    redirect_to vendor_url, notice: 'Lighthouse deleted.'
+  end
+
   private
 
   def set_lighthouse
