@@ -1,9 +1,4 @@
 <style>
-  .btn {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-
   .container {
     max-width: 800px;
   }
@@ -32,15 +27,15 @@
   <div class="row justify-content-center">
     
     <div class="col-md-4 mb-3">
-      <%= link_to 'Register for Hunt', register_hunt_path, class: 'btn btn-lg btn-primary w-100 shadow-lg hover-shadow' %> <!-- Button to start registration -->
+      <%= link_to 'Register for Hunt', register_hunt_path, class: 'btn btn-lg btn-primary w-100 shadow-lg hover-shadow' %> 
     </div>
 
     <div class="col-md-4 mb-3">
-      <%= link_to 'View Registered Lighthouses', class: 'btn btn-lg btn-secondary w-100 shadow-lg hover-shadow' %> <!-- Button to view lighthouses registered for the hunt -->
+      <%= link_to 'View Registered Lighthouses', view_registered_path,class: 'btn btn-lg btn-warning w-150 shadow-lg hover-shadow' %> 
     </div>
 
     <div class="col-md-4 mb-3">
-      <%= link_to 'View Leaderboard', class: 'btn btn-lg btn-success w-100 shadow-lg hover-shadow' %> <!-- Button to view the leaderboard -->
+      <%= link_to 'View Leaderboard', view_registered_path, class: 'btn btn-lg btn-success w-100 shadow-lg hover-shadow' %>
     </div>
 
   </div>
