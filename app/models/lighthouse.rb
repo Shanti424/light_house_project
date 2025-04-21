@@ -6,27 +6,31 @@
 #
 # Table name: lighthouses
 #
-#  id                :bigint           not null, primary key
-#  address           :string
-#  beacon_range      :integer
-#  description       :text
-#  foghorn_equiptted :boolean
-#  height            :integer
-#  image_url         :string
-#  living_quarters   :boolean
-#  name              :string
-#  power_source      :string
-#  price             :decimal(, )
-#  created_at        :datetime         not null
-#  updated_at        :datetime         not null
-#  vendor_id         :bigint           not null
+#  id                  :bigint           not null, primary key
+#  address             :string
+#  beacon_range        :integer
+#  description         :text
+#  foghorn_equiptted   :boolean
+#  height              :integer
+#  image_url           :string
+#  living_quarters     :boolean
+#  name                :string
+#  power_source        :string
+#  price               :decimal(, )
+#  registered_for_hunt :boolean          default(FALSE), not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  user_id             :bigint           not null
+#  vendor_id           :bigint           not null
 #
 # Indexes
 #
+#  index_lighthouses_on_user_id    (user_id)
 #  index_lighthouses_on_vendor_id  (vendor_id)
 #
 # Foreign Keys
 #
+#  fk_rails_...  (user_id => users.id)
 #  fk_rails_...  (vendor_id => vendors.id)
 #
 
@@ -47,5 +51,11 @@
 class Lighthouse < ApplicationRecord
   belongs_to :vendor
 
+  belongs_to :user
+
   validates :name, :price, :power_source, :beacon_range, presence: true
+#validation that it is true or false
+  validates :registered_for_hunt, inclusion: { in: [true, false] }
+
+
 end

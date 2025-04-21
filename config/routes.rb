@@ -28,8 +28,13 @@ get 'lighthouse', to: 'lighthouse#index', as: 'home'
 
 
 
+  #routes for scavenger hunt
   get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
-  get 'hunt/register', to: 'hunt#register', as: 'register_hunt' # view all your lighthouse that can be registered
+  get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt' # view all your lighthouse that can be registered
+  post 'hunts/register', to: 'hunt#register', as: 'register' # register for hunt
+
+
+
 
   # Cart routes 
   get  'cart',          to: 'carts#show',     as: 'cart'
@@ -42,6 +47,5 @@ get 'lighthouse', to: 'lighthouse#index', as: 'home'
   # Orders 
   get 'orders',      to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
-
 
 end

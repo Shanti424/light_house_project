@@ -1,0 +1,15 @@
+<h1>Register Your Lighthouse for the Scavenger Hunt</h1>
+<div class="row">
+  <% @lighthouses.each do |lighthouse| %>
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <%= image_tag lighthouse.image_url || 'default_lighthouse.jpg', class: 'card-img-top', alt: lighthouse.name %>
+        <div class="card-body">
+          <h5 class="card-title"><%= lighthouse.name %></h5>
+          <p class="card-text"><%= lighthouse.description %></p>
+          <%= button_to 'Register', register_path(lighthouse_id: lighthouse.id), method: :post, class: 'btn btn-primary' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
