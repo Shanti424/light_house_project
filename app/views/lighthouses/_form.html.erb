@@ -1,0 +1,52 @@
+<%= form_with(model: lighthouse, local: true) do |form| %>
+  <% if lighthouse.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(lighthouse.errors.count, "error") %> prohibited this lighthouse from being saved:</h4>
+      <ul>
+        <% lighthouse.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row mb-3">
+    <div class="col">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-control" %>
+    </div>
+    <div class="col">
+      <%= form.label :power_source, class: "form-label" %>
+      <%= form.text_field :power_source, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col">
+      <%= form.label :beacon_range, class: "form-label" %>
+      <%= form.number_field :beacon_range, class: "form-control" %>
+    </div>
+    <div class="col">
+      <%= form.label :height, class: "form-label" %>
+      <%= form.number_field :height, class: "form-control" %>
+    </div>
+    <div class="col">
+      <%= form.label :price, class: "form-label" %>
+      <%= form.number_field :price, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= form.check_box :living_quarters, class: "form-check-input" %>
+    <%= form.label :living_quarters, class: "form-check-label" %>
+  </div>
+
+  <div class="text-end">
+    <%= form.submit class: "btn btn-success" %>
+  </div>
+<% end %>
