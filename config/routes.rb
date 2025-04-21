@@ -27,15 +27,15 @@ get 'lighthouse', to: 'lighthouse#index', as: 'home'
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
 
 
-  # Cart routes (replacing: resource :cart)
+  # Cart routes 
   get  'cart',          to: 'carts#show',     as: 'cart'
   post 'cart/checkout', to: 'carts#checkout', as: 'checkout_cart'
 
-  # Cart items routes (replacing: resources :cart_items)
+  # Cart items routes 
   post   'cart_items',      to: 'cart_items#create',  as: 'cart_items'
   delete 'cart_items/:id',  to: 'cart_items#destroy', as: 'cart_item'
 
-  # Orders (replacing: resources :orders)
+  # Orders 
   get 'orders',      to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
 
