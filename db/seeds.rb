@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
@@ -34,7 +35,7 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/hatteras.jpg",
+    image_url: "Lighthouse.png",
     vendor:          vendor
   },
   {
@@ -47,7 +48,8 @@ Lighthouse.create!([
     power_source: "electric",
     living_quarters: false,
     foghorn_equiptted: true,
-    image_url: "https://example.com/portland.jpg",
+
+    image_url: "Lighthouse.png",
     vendor:          vendor
   },
   {
@@ -60,7 +62,8 @@ Lighthouse.create!([
     power_source: "gas",
     living_quarters: true,
     foghorn_equiptted: false,
-    image_url: "https://example.com/ponce.jpg",
+
+    image_url: "Lighthouse.png",
     vendor:          vendor
   },
   {
@@ -73,8 +76,8 @@ Lighthouse.create!([
     power_source: "solar",
     living_quarters: true,
     foghorn_equiptted: true,
-    image_url: "https://example.com/splitrock.jpg",
+
+    image_url: "Lighthouse.png",
     vendor:          vendor
   }
 ])
-
