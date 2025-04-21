@@ -32,8 +32,7 @@ Rails.application.routes.draw do
   post 'hunts/register', to: 'hunt#register', as: 'register' # register for hunt
 
 
-  # get 'hunts/registered', to: 'hunt#registered', as: 'registered' # view registered lighthouse page
+  get 'hunts/registered', to: 'hunt#view_registered', as: 'registered' # view registered lighthouse page
   
   
-  # get 'leaderboard', to: 'leaderboard#index', as: 'leaderboard'
 end

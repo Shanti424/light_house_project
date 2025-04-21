@@ -16,5 +16,10 @@ class HuntController < ApplicationController
     redirect_to register_path, notice: "#{lighthouse.name} registered for scavenger hunt."
   end
 
+  #view_registered light houses
+  def view_registered
+    @registered_lighthouses = Lighthouse.where(registered_for_hunt: true)
+  end
+
 end
 
