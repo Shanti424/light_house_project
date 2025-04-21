@@ -26,6 +26,14 @@ Rails.application.routes.draw do
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
 
 
+  #routes for scavenger hunt
   get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
-  get 'hunt/register', to: 'hunt#register', as: 'register_hunt' # view all your lighthouse that can be registered
+  get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt' # view all your lighthouse that can be registered
+  post 'hunts/register', to: 'hunt#register', as: 'register' # register for hunt
+
+
+  # get 'hunts/registered', to: 'hunt#registered', as: 'registered' # view registered lighthouse page
+  
+  
+  # get 'leaderboard', to: 'leaderboard#index', as: 'leaderboard'
 end
