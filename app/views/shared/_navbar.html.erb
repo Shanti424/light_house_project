@@ -17,8 +17,9 @@
           <a class="nav-link" href="#">Scavenger Hunt</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Purchase History</a>
+        <%= link_to "Purchase History", orders_path, class: "nav-link" %>
         </li>
+
         <li class="nav-item">
           <a class="nav-link" href="#">Vendor Login</a>
         </li>
@@ -83,6 +84,21 @@
         <%= text_field_tag :query, params[:query], placeholder: "Search...", class: "form-control me-2", aria: { label: "Search" } %>
         <button class="btn btn-outline-success" type="submit">Search</button>
       <% end %>
+
+
+      <% if user_signed_in? %>
+      <% cart_count = current_user.cart.cart_items.sum(:quantity) %>
+      <%= link_to "🛒 Cart (#{cart_count})", cart_path, class: "nav-link" %>
+      <% end %>
+
+
+       <% if user_signed_in? %>
+         
+            <%= link_to "Hi, #{current_user.email}", edit_user_registration_path,
+                        class: "nav-link #{active_class(edit_user_registration_path)} btn btn-link" %>
+     
+        <% end %>
+
     </div>
   </div>
 </nav>
