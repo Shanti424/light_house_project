@@ -1,0 +1,50 @@
+<style>
+  .btn {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+
+  .container {
+    max-width: 800px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+  }
+
+  .mb-3 {
+    margin-bottom: 1rem !important;
+  }
+
+  .row {
+    margin-top: 2rem;
+  }
+</style>
+
+
+
+<%= content_for :header, "Hunts Dashboard" %>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Welcome to the Scavenger Hunt!</h1>
+
+  <div class="row justify-content-center">
+    
+    <div class="col-md-4 mb-3">
+      <%= link_to 'Register for Hunt', register_hunt_path, class: 'btn btn-lg btn-primary w-100 shadow-lg hover-shadow' %> <!-- Button to start registration -->
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <%= link_to 'View Registered Lighthouses', class: 'btn btn-lg btn-secondary w-100 shadow-lg hover-shadow' %> <!-- Button to view lighthouses registered for the hunt -->
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <%= link_to 'View Leaderboard', class: 'btn btn-lg btn-success w-100 shadow-lg hover-shadow' %> <!-- Button to view the leaderboard -->
+    </div>
+
+  </div>
+</div>
+
+
+
