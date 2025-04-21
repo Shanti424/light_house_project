@@ -19,19 +19,40 @@
         <li class="nav-item">
           <a class="nav-link" href="#">Purchase History</a>
         </li>
-
+        <li class="nav-item">
+          <a class="nav-link" href="#">Vendor Login</a>
+        </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Account
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Wishlist</a></li>
-            <li><a class="dropdown-item" href="#">Log Out</a></li>
-            <li><a class="dropdown-item" href="#">Profile</a></li>
+
+            <li><a class="dropdown-item" href="#"> Profile </a></li>
+            <li><a class="dropdown-item" href="#"> Wishlist</a></li>
+               
+          <% if user_signed_in? %>
+         
+          <li class="nav-item">
+            <%= button_to 'Sign Out', destroy_user_session_path,
+                        method: :delete, data: { turbo: false }, class: 'nav-link btn btn-link' %>
+          </li>
+          <% else %>
+          <li class="nav-item">
+            <%= link_to 'Sign In', new_user_session_path,
+                        class: "nav-link #{active_class(new_user_session_path)} btn btn-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Sign Up', new_user_registration_path,
+                        class: "nav-link #{active_class(new_user_registration_path)} btn btn-link" %>
+          </li>
+          <% end %>
+     
           </ul>
         </li>
 
         <li class="nav-item dropdown">
+
   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
     Filter by Power Source
   </a>

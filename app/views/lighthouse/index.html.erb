@@ -5,6 +5,7 @@
     <% @lighthouses.each do |lighthouse| %>
       <div class="col-md-4 mb-4">
         <div class="card h-100 shadow-sm">
+
           <% if lighthouse.image_url.present? %>
             <%= image_tag asset_path(lighthouse.image_url), class: "card-img-top", alt: lighthouse.name, width: "100%" %>
           <% end %>
@@ -17,10 +18,9 @@
             <p class="card-text"><%= lighthouse.description %></p>
 
             <div class="d-flex justify-content-between mt-4">
-           
-            <%= link_to "Details", lighthouse_path(lighthouse), class: "btn btn-outline-primary" %>
+              <%= link_to "Details", lighthouse_path(lighthouse), class: "btn btn-outline-primary" %>
 
-              <%= button_to "Add to Cart", method: :post, class: "btn btn-primary" %>
+              <%= button_to "Add to Cart", cart_add_path(lighthouse_id: lighthouse.id), method: :post, class: "btn btn-primary" %>
             </div>
           </div>
         </div>

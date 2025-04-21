@@ -1,4 +1,6 @@
 class LighthouseController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @lighthouses = Lighthouse.all
       
@@ -29,5 +31,6 @@ class LighthouseController < ApplicationController
       @lighthouses = Lighthouse.where("name LIKE ? OR location LIKE ?", "%#{query}%", "%#{query}%")
       render :index
     end
+
+
   end
-  
