@@ -1,3 +1,59 @@
+<% if request.path.start_with?("/vendor") %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>LighthouseApp</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>  <!-- or javascript_include_tag if not using importmap -->
+  </head>
+
+  <body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <%= link_to 'LighthouseApp', vendor_path, class: 'navbar-brand' %>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <% if vendor_signed_in? %>
+          <li class="nav-item">
+            <%= link_to 'My Lighthouses', lighthouses_path, class: 'nav-link' %>
+          </li>
+          <li class="nav-item">
+            <form action="<%= destroy_vendor_session_path %>" method="post" class="d-inline">
+              <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="btn btn-link nav-link text-danger p-0">Logout</button>
+            </form>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to 'Login', new_vendor_session_path, class: 'nav-link' %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Sign Up', new_vendor_registration_path, class: 'nav-link' %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container mt-4">
+      <% if notice %>
+        <div class="alert alert-success"><%= notice %></div>
+      <% end %>
+
+      <% if alert %>
+        <div class="alert alert-danger"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>
+<% else %>
 <!DOCTYPE html>
 <html>
   <head>
@@ -20,3 +76,4 @@
     </main>
   </body>
 </html>
+<% end %>

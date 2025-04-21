@@ -1,0 +1,39 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Your Lighthouses</h1>
+    <%= link_to 'Add New Lighthouse', new_lighthouse_path, class: 'btn btn-primary' %>
+  </div>
+
+  <% if @lighthouses.any? %>
+    <div class="row">
+      <% @lighthouses.each do |lighthouse| %>
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><%= lighthouse.name %></h5>
+              <p class="card-text">
+                <strong>Beacon Range:</strong> <%= lighthouse.beacon_range %> m<br>
+                <strong>Height:</strong> <%= lighthouse.height %> ft<br>
+                <strong>Living Quarters:</strong> <%= lighthouse.living_quarters ? "Yes" : "No" %><br>
+                <strong>Power Source:</strong> <%= lighthouse.power_source %><br>
+                <strong>Price:</strong> $<%= number_with_delimiter(lighthouse.price) %><br>
+              </p>
+              <p class="text-muted"><%= truncate(lighthouse.description, length: 100) %></p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+              <%= link_to 'View', lighthouse_path(lighthouse), class: 'btn btn-sm btn-outline-primary' %>
+              <%= link_to 'Edit', edit_lighthouse_path(lighthouse), class: 'btn btn-sm btn-outline-warning' %>
+              <%= form_with model: lighthouse, method: :delete, data: { confirm: 'Are you sure?' }, class: 'd-inline' do |form| %>
+                <%= form.submit 'Delete', class: 'btn btn-sm btn-outline-danger' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-info text-center">
+      No lighthouses found. Click "Add New Lighthouse" to get started!
+    </div>
+  <% end %>
+</div>
