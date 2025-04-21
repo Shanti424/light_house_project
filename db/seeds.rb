@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Clear existing data
+
 Lighthouse.destroy_all
 Vendor.destroy_all
 User.destroy_all
@@ -28,6 +28,7 @@ user2 = User.create!(
 
 # Create Lighthouses and associate them with users
 Lighthouse.create!([
+
                      {
                        name:              'Cape Hatteras Lighthouse',
                        description:       'Iconic black and white striped lighthouse in North Carolina.',
@@ -91,3 +92,4 @@ Lighthouse.create!([
                    ])
 
 puts 'Seed data created successfully!'
+

@@ -1,11 +1,36 @@
 class LighthouseController < ApplicationController
+    before_action :authenticate_user!
+
     def index
         @lighthouses = Lighthouse.all
+      
+        # Filtering by power source
+        if params[:power_source].present?
+          @lighthouses = @lighthouses.where(power_source: params[:power_source])
+        end
+      
+        # Sorting
+        if params[:sort].present?
+          case params[:sort]
+          when 'price_asc'
+            @lighthouses = @lighthouses.order(price: :asc)
+          when 'price_desc'
+            @lighthouses = @lighthouses.order(price: :desc)
+          when 'name_asc'
+            @lighthouses = @lighthouses.order(name: :asc)
+          when 'name_desc'
+            @lighthouses = @lighthouses.order(name: :desc)
+          end
+        end
+      
         render :index
       end
-    
+  
     def search
-        @lighthouses = lighthouse.where("name LIKE ? OR location LIKE ?", "%#{params[:query]}%", "%#{params[:query]}%")
-        render :index
+      query = params[:query]
+      @lighthouses = Lighthouse.where("name LIKE ? OR location LIKE ?", "%#{query}%", "%#{query}%")
+      render :index
     end
-end
+
+
+  end
