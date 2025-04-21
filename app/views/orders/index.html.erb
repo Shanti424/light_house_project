@@ -1,0 +1,18 @@
+<h1 class="mb-4">Your Purchase History</h1>
+
+<% if @orders.any? %>
+  <div class="list-group">
+    <% @orders.each do |order| %>
+      <div class="list-group-item mb-2">
+        <h5>
+          Order #<%= order.id %> – 
+          <%= link_to "View Details", order_path(order), class: "btn btn-sm btn-outline-info" %>
+        </h5>
+        <p><strong>Total Price:</strong> $<%= order.total_price %></p>
+        <p><strong>Placed At:</strong> <%= order.created_at.strftime("%b %d, %Y %I:%M %p") %></p>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>You haven’t made any purchases yet.</p>
+<% end %>
