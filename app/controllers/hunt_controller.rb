@@ -6,7 +6,7 @@ class HuntController < ApplicationController
 
   def register_lighthouse
     @lighthouses = current_user.lighthouses.where(registered_for_hunt: false)
-    render :show
+    render :register
   end
 
   #post request

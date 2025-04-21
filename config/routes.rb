@@ -29,10 +29,10 @@ Rails.application.routes.draw do
   #routes for scavenger hunt
   get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
   get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt' # view all your lighthouse that can be registered
-  post 'hunts/register', to: 'hunt#register', as: 'register' # register for hunt
+  post 'hunt/register', to: 'hunt#register', as: 'register' # register for hunt
 
 
-  get 'hunts/registered', to: 'hunt#view_registered', as: 'registered' # view registered lighthouse page
+  get 'hunt/registered', to: 'hunt#view_registered', as: 'view_registered' # view registered lighthouse page
   
   
 end
