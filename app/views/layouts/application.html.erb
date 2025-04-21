@@ -1,3 +1,4 @@
+<% if request.path.start_with?("/vendor") %>
 <!DOCTYPE html>
 <html>
   <head>
@@ -6,7 +7,7 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>  <!-- or `javascript_include_tag` if not using importmap -->
+    <%= javascript_importmap_tags %>  <!-- or javascript_include_tag if not using importmap -->
   </head>
 
   <body>
@@ -52,3 +53,27 @@
     </div>
   </body>
 </html>
+<% else %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>App</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%= render 'shared/navbar' %>
+
+    <%= render 'shared/flash' %>
+
+    <main role="main" class="container">
+      <%= yield %>
+    </main>
+  </body>
+</html>
+<% end %>
