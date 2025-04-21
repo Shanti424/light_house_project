@@ -24,4 +24,8 @@ Rails.application.routes.draw do
   patch '/lighthouses/:id', to: 'lighthouses#update'
   put '/lighthouses/:id', to: 'lighthouses#update'
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
+
+
+  get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
+  get 'hunt/register', to: 'hunt#register', as: 'register_hunt' # view all your lighthouse that can be registered
 end
