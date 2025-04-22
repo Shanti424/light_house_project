@@ -9,7 +9,6 @@ class LighthousesController < ApplicationController
     render :index
   end
 
-
   def show
     render :show
   end
@@ -53,8 +52,17 @@ class LighthousesController < ApplicationController
 
   def lighthouse_params
     params.require(:lighthouse).permit(
-      :name, :beacon_range, :height, :living_quarters,
-      :power_source, :price, :description
+      :name,
+      :description,
+      :address,
+      :price,
+      :height,
+      :beacon_range,
+      :power_source,
+      :living_quarters,
+      :foghorn_equiptted,
+      :image_url,
+      :registered_for_hunt
     )
   end
 end
