@@ -1,6 +1,4 @@
-
 # frozen_string_literal: true
-
 
 # == Schema Information
 #
@@ -20,7 +18,7 @@
 #  registered_for_hunt :boolean          default(FALSE), not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
-#  user_id             :bigint           not null
+#  user_id             :bigint
 #  vendor_id           :bigint           not null
 #
 # Indexes
@@ -51,11 +49,9 @@
 class Lighthouse < ApplicationRecord
   belongs_to :vendor
 
-  belongs_to :user
+  belongs_to :user, optional: true
 
   validates :name, :price, :power_source, :beacon_range, presence: true
-#validation that it is true or false
+  # validation that it is true or false
   validates :registered_for_hunt, inclusion: { in: [true, false] }
-
-
 end

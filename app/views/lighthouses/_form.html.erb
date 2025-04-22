@@ -16,8 +16,19 @@
       <%= form.text_field :name, class: "form-control" %>
     </div>
     <div class="col">
+      <%= form.label :address, class: "form-label" %>
+      <%= form.text_field :address, class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col">
       <%= form.label :power_source, class: "form-label" %>
       <%= form.text_field :power_source, class: "form-control" %>
+    </div>
+    <div class="col">
+      <%= form.label :image_url, class: "form-label" %>
+      <%= form.text_field :image_url, class: "form-control" %>
     </div>
   </div>
 
@@ -32,7 +43,7 @@
     </div>
     <div class="col">
       <%= form.label :price, class: "form-label" %>
-      <%= form.number_field :price, class: "form-control" %>
+      <%= form.number_field :price, class: "form-control", step: 0.01 %>
     </div>
   </div>
 
@@ -41,9 +52,19 @@
     <%= form.text_area :description, class: "form-control", rows: 3 %>
   </div>
 
-  <div class="form-check mb-3">
+  <div class="form-check mb-2">
     <%= form.check_box :living_quarters, class: "form-check-input" %>
     <%= form.label :living_quarters, class: "form-check-label" %>
+  </div>
+
+  <div class="form-check mb-2">
+    <%= form.check_box :foghorn_equiptted, class: "form-check-input" %>
+    <%= form.label :foghorn_equiptted, class: "form-check-label" %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= form.check_box :registered_for_hunt, class: "form-check-input" %>
+    <%= form.label :registered_for_hunt, class: "form-check-label" %>
   </div>
 
   <div class="text-end">
