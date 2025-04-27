@@ -1,0 +1,26 @@
+<h1 class="text-center mb-4">Payment Information</h1>
+
+<div class="container">
+  <%= form_with url: checkout_cart_path, method: :post, local: true do |form| %>
+
+    <div class="mb-3">
+      <%= form.label :card_number, "Card Number" %>
+      <%= form.text_field :card_number, class: "form-control", placeholder: "1234 5678 9012 3456" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :expiration_date, "Expiration Date" %>
+      <%= form.text_field :expiration_date, class: "form-control", placeholder: "MM/YY" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :cvv, "CVV" %>
+      <%= form.password_field :cvv, class: "form-control", placeholder: "123" %>
+    </div>
+
+    <div class="text-center">
+      <%= form.submit "Pay Now", class: "btn btn-primary" %>
+    </div>
+
+  <% end %>
+</div>
