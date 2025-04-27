@@ -1,11 +1,11 @@
 <div class="container my-5">
   <div class="row">
-    <div class="col-md-6">
-      <% if @lighthouse.image_url.present? %>
-        <%= image_tag asset_path(@lighthouse.image_url), class: "img-fluid rounded shadow-sm", alt: @lighthouse.name %>
-      <% else %>
+    <div class="col-md-6">   
+        <% if @lighthouse.image_url.present? %>
+            <%= image_tag asset_path(@lighthouse.image_url), class: "card-img-top", alt: @lighthouse.name, width: "100%" %>
+             <% else %>
         <p>No image available</p>
-      <% end %>
+        <% end %>
     </div>
 
     <div class="col-md-6">
@@ -23,13 +23,13 @@
         <li class="list-group-item"><strong>Living Quarters:</strong> <%= @lighthouse.living_quarters ? "Yes" : "No" %></li>
         <li class="list-group-item"><strong>Foghorn Equipped:</strong> <%= @lighthouse.foghorn_equiptted ? "Yes" : "No" %></li>
         <% if @lighthouse.vendor.present? %>
-          <li class="list-group-item"><strong>Vendor:</strong> <%= @lighthouse.vendor.name %></li>
+          <li class="list-group-item"><strong>Vendor:</strong> <%= @lighthouse.vendor %></li>
         <% end %>
       </ul>
 
       <div class="mt-4">
         <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
-        <%= link_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary ms-2" %>
+        <%= button_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary " %>
       </div>
     </div>
   </div>
