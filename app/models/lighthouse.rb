@@ -16,6 +16,7 @@
 #  power_source        :string
 #  price               :decimal(, )
 #  registered_for_hunt :boolean          default(FALSE), not null
+#  sold                :boolean          default(FALSE)
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  user_id             :bigint
