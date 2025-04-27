@@ -5,6 +5,13 @@ class CartsController < ApplicationController
     @cart_items = @cart.cart_items.includes(:lighthouse)
   end
 
+  def payment
+    @cart = current_user.cart
+    @cart_items = @cart.cart_items.includes(:lighthouse)
+    render :payment
+  end
+  
+
   def checkout
     @cart = current_user.cart
     @cart_items = @cart.cart_items.includes(:lighthouse)
