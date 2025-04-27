@@ -1,1 +1,36 @@
-This is the detail page
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-6">
+      <% if @lighthouse.image_url.present? %>
+        <%= image_tag asset_path(@lighthouse.image_url), class: "img-fluid rounded shadow-sm", alt: @lighthouse.name %>
+      <% else %>
+        <p>No image available</p>
+      <% end %>
+    </div>
+
+    <div class="col-md-6">
+      <h1 class="mb-3"><%= @lighthouse.name %></h1>
+
+      <h4 class="text-muted mb-3">$<%= @lighthouse.price %></h4>
+
+      <p class="mb-4"><%= @lighthouse.description %></p>
+
+      <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>Address:</strong> <%= @lighthouse.address %></li>
+        <li class="list-group-item"><strong>Height:</strong> <%= @lighthouse.height %> feet</li>
+        <li class="list-group-item"><strong>Beacon Range:</strong> <%= @lighthouse.beacon_range %> miles</li>
+        <li class="list-group-item"><strong>Power Source:</strong> <%= @lighthouse.power_source.capitalize %></li>
+        <li class="list-group-item"><strong>Living Quarters:</strong> <%= @lighthouse.living_quarters ? "Yes" : "No" %></li>
+        <li class="list-group-item"><strong>Foghorn Equipped:</strong> <%= @lighthouse.foghorn_equiptted ? "Yes" : "No" %></li>
+        <% if @lighthouse.vendor.present? %>
+          <li class="list-group-item"><strong>Vendor:</strong> <%= @lighthouse.vendor.name %></li>
+        <% end %>
+      </ul>
+
+      <div class="mt-4">
+        <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+        <%= link_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary ms-2" %>
+      </div>
+    </div>
+  </div>
+</div>
