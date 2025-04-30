@@ -35,6 +35,11 @@ class LighthouseController < ApplicationController
     def show
       @lighthouse = Lighthouse.find(params[:id])
     end
+
+    def detail 
+      @lighthouse = Lighthouse.find(params[:id])
+      render :detail
+    end
     
 
 
