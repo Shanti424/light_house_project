@@ -41,6 +41,7 @@ Rails.application.routes.draw do
   # Cart routes 
   get  'cart',          to: 'carts#show',     as: 'cart'
   post 'cart/checkout', to: 'carts#checkout', as: 'checkout_cart'
+  get 'cart/payment', to:'carts#payment', as:'payment_cart'
 
   # Cart items routes 
   post   'cart_items',      to: 'cart_items#create',  as: 'cart_items'

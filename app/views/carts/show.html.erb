@@ -16,7 +16,7 @@
     <% end %>
   </ul>
   <% if @cart_items.any? %>
-  <%= button_to "✅ Complete Purchase", checkout_cart_path, method: :post, class: "btn btn-success mt-3" %>
+  <%= link_to "✅ Complete Purchase", payment_cart_path, class: "btn btn-success mt-3" %>
   <% end %>
 
 <% else %>
