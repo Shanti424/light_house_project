@@ -30,6 +30,8 @@ class CartsController < ApplicationController
         lighthouse: item.lighthouse,
         quantity: item.quantity
       )
+      item.lighthouse.update!(sold: true)
+
     end
   
     @cart.cart_items.destroy_all

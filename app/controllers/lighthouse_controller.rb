@@ -2,7 +2,8 @@ class LighthouseController < ApplicationController
     before_action :authenticate_user!
 
     def index
-        @lighthouses = Lighthouse.all
+      @lighthouses = Lighthouse.where(sold: false)
+
       
         # Filtering by power source
         if params[:power_source].present?
