@@ -26,7 +26,15 @@
           <li class="list-group-item"><strong>Vendor:</strong> <%= @lighthouse.vendor.email %></li>
         <% end %>
       </ul>
-
+<% @lighthouse.reviews.each do |review| %>
+  <div class="border p-2 mb-2">
+    <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
+    <p><%= review.content %></p>
+      <% if review.user == current_user %>
+      
+    <% end %>
+  </div>
+  <% end %>
       <div class="mt-4">
         <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
         <%= button_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary " %>
