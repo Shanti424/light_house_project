@@ -16,14 +16,13 @@
                           class: 'btn btn-success btn-sm w-100 mb-2' %>
 
             <%= link_to 'View Details',
-                        lighthouse_path(lighthouse),
+                        lighthouse_detail_path(lighthouse),
                         class: 'btn btn-outline-primary btn-sm w-100' %>
           </div>
         </div>
       </div>
     <% end %>
   </div>
-<% else %>
   <div class="alert alert-info" role="alert">
     You haven't purchased any lighthouses that are eligible for registration.
   </div>
