@@ -1,16 +1,30 @@
-<h1>Register Your Lighthouse for the Scavenger Hunt</h1>
-<div class="row">
-  <% @lighthouses.each do |lighthouse| %>
-    <div class="col-md-4 mb-4">
-      <div class="card">
-        <%= image_tag lighthouse.image_url || 'default_lighthouse.jpg', class: 'card-img-top', alt: lighthouse.name %>
-        <div class="card-body">
-          <h5 class="card-title"><%= lighthouse.name %></h5>
-          <p class="card-text"><%= lighthouse.description %></p>
-          <%= button_to 'Register', register_path(lighthouse_id: lighthouse.id), method: :post, class: 'btn btn-primary btn-sm w-100 mb-2' %>
-           <%= button_to 'View Details', '#', class: 'btn btn-primary btn-sm w-100 mb-2' %> 
+<h1 class="mb-4">Register Your Lighthouse for the Scavenger Hunt</h1>
+
+<% if @lighthouses.any? %>
+  <div class="row">
+    <% @lighthouses.each do |lighthouse| %>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <%= image_tag lighthouse.image_url.presence || 'default_lighthouse.jpg', class: 'card-img-top', alt: lighthouse.name %>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title"><%= lighthouse.name %></h5>
+            <p class="card-text"><%= truncate(lighthouse.description, length: 120) %></p>
+            
+            <%= button_to 'Register for Hunt',
+                          register_path(lighthouse_id: lighthouse.id),
+                          method: :post,
+                          class: 'btn btn-success btn-sm w-100 mb-2' %>
+
+            <%= link_to 'View Details',
+                        lighthouse_path(lighthouse),
+                        class: 'btn btn-outline-primary btn-sm w-100' %>
+          </div>
         </div>
       </div>
-    </div>
-  <% end %>
-</div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="alert alert-info" role="alert">
+    You haven't purchased any lighthouses that are eligible for registration.
+  </div>
+<% end %>
