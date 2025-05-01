@@ -11,16 +11,17 @@ Rails.application.routes.draw do
 
 
   # resources :lighthouses
-
   # root to: 'lighthouses#index'
   root to: redirect('/lighthouse')
   get 'lighthouse', to: 'lighthouse#index', as: 'home'
   get 'lighthouse/:id', to:'lighthouse#detail', as:'lighthouse_detail'
   get '/vendor', to: 'lighthouses#index', as: 'vendor'
+  get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
+
+  #vendor routes
   get '/lighthouses', to: 'lighthouses#index', as: 'lighthouses'
   get '/lighthouses/new', to: 'lighthouses#new', as: 'new_lighthouse'
   post '/lighthouses', to: 'lighthouses#create'
-  get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
   get '/lighthouses/:id', to: 'lighthouses#show', as: 'lighthouse'
   get '/lighthouses/:id/edit', to: 'lighthouses#edit', as: 'edit_lighthouse'
   patch '/lighthouses/:id', to: 'lighthouses#update'
@@ -29,13 +30,21 @@ Rails.application.routes.draw do
 
 
 
-  #routes for scavenger hunt
-  get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
-  get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt' # view all your lighthouse that can be registered
-  post 'hunt/register', to: 'hunt#register', as: 'register' # register for hunt
+  # Routes for scavenger hunt
+  get 'hunt', to: 'hunt#index', as: 'hunt'
+  get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt'
+  post 'hunt/register', to: 'hunt#register', as: 'register' # Register for hunt
 
+  get 'hunt/registered', to: 'hunt#view_registered', as: 'view_registered' # View registered lighthouse page
 
-  get 'hunt/registered', to: 'hunt#view_registered', as: 'view_registered' # view registered lighthouse page
+  # Routes for declaring visits
+  get 'hunt/:id/declare', to: 'visit#declare', as: 'declare_visit' # Declare visit page
+  post 'hunt/:id/declare', to: 'visit#create', as: 'create_visit' # Save visit declaration
+
+  # Routes for leaderboard
+  get 'hunt/leaderboard', to: 'visit#leaderboard', as: 'leaderboard' # Leaderboard page
+  get 'hunt/leaderboard/images', to: 'visit#user_images', as: 'user_images' # All uploaded images page
+
 
 
   # Cart routes 

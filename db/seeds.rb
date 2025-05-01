@@ -7,7 +7,6 @@ User.destroy_all
 
 # Create Vendors
 surya = Vendor.create!(email: 'surya@example.com', password: 'password123', password_confirmation: 'password123')
-shanti = Vendor.create!(email: 'shanti@example.com', password: 'secure_password', password_confirmation: 'secure_password')
 
 vendor = Vendor.create!(
   email:                 'vendor1@example.com',

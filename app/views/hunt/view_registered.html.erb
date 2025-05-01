@@ -1,4 +1,4 @@
-<h1>Registered Lighthouses</h1>
+<h1>All Registered Lighthouses in the Scavenger Hunt</h1>
 <div class="row">
   <% @registered_lighthouses.each do |lighthouse| %>
     <div class="col-md-4 mb-4">
@@ -8,8 +8,23 @@
           <h5 class="card-title"><%= lighthouse.name %></h5>
           <p class="card-text"><%= lighthouse.description %></p>
                <%= link_to "Details", lighthouse_detail_path(lighthouse.id), class: "btn btn-outline-primary" %>
+               <%= link_to "Declare Visit", declare_visit_path(lighthouse.id), class: "btn btn-outline-primary" %>
         </div>
       </div>
     </div>
   <% end %>
+</div>
+<div style="text-align: center; margin-bottom: 20px;">
+  <a href="javascript:history.back()" style="
+    display: inline-block;
+    background-color:rgb(109, 159, 216);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s ease;">
+    Go Back
+  </a>
 </div>
