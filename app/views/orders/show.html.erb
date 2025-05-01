@@ -15,7 +15,11 @@
   <div class="border p-2 mb-2">
     <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
     <p><%= review.content %></p>
+      <% if review.user == current_user %>
+      <%= button_to "Delete", lighthouse_review_path(item.lighthouse, review), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+    <% end %>
   </div>
+
   <% end %>
   <% end %>
 </ul>

@@ -52,4 +52,5 @@ Rails.application.routes.draw do
 
   # CREATE review for a specific lighthouse
   post '/lighthouses/:lighthouse_id/reviews', to: 'reviews#create', as: 'lighthouse_reviews'
+  delete '/lighthouses/:lighthouse_id/reviews/:id', to: 'reviews#destroy', as: 'lighthouse_review'
 end

@@ -19,6 +19,16 @@ class ReviewsController < ApplicationController
     end
   end
 
+  def destroy
+    @review = @lighthouse.reviews.find(params[:id])
+    if @review.user == current_user
+      @review.destroy
+      redirect_to order_path(@lighthouse), notice: 'Review deleted.'
+    else
+      redirect_to lighthouse_path(@lighthouse), alert: 'You can only delete your own reviews.'
+    end
+  end
+
   private
 
   def set_lighthouse
