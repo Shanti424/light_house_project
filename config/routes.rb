@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-
+  get 'reviews/new'
+  get 'reviews/create'
   devise_for :vendors
 
   devise_for :users
@@ -9,13 +10,12 @@ Rails.application.routes.draw do
   # Health check
   get 'up' => 'rails/health#show', as: :rails_health_check
 
-
   # resources :lighthouses
 
   # root to: 'lighthouses#index'
   root to: redirect('/lighthouse')
   get 'lighthouse', to: 'lighthouse#index', as: 'home'
-  get 'lighthouse/:id', to:'lighthouse#detail', as:'lighthouse_detail'
+  get 'lighthouse/:id', to: 'lighthouse#detail', as: 'lighthouse_detail'
   get '/vendor', to: 'lighthouses#index', as: 'vendor'
   get '/lighthouses', to: 'lighthouses#index', as: 'lighthouses'
   get '/lighthouses/new', to: 'lighthouses#new', as: 'new_lighthouse'
@@ -27,28 +27,29 @@ Rails.application.routes.draw do
   put '/lighthouses/:id', to: 'lighthouses#update'
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
 
-
-
-  #routes for scavenger hunt
-  get 'hunt', to: 'hunt#index', as: 'hunt' #three options page
+  # routes for scavenger hunt
+  get 'hunt', to: 'hunt#index', as: 'hunt' # three options page
   get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt' # view all your lighthouse that can be registered
   post 'hunt/register', to: 'hunt#register', as: 'register' # register for hunt
 
-
   get 'hunt/registered', to: 'hunt#view_registered', as: 'view_registered' # view registered lighthouse page
 
-
-  # Cart routes 
+  # Cart routes
   get  'cart',          to: 'carts#show',     as: 'cart'
   post 'cart/checkout', to: 'carts#checkout', as: 'checkout_cart'
-  get 'cart/payment', to:'carts#payment', as:'payment_cart'
+  get 'cart/payment', to: 'carts#payment', as: 'payment_cart'
 
-  # Cart items routes 
+  # Cart items routes
   post   'cart_items',      to: 'cart_items#create',  as: 'cart_items'
   delete 'cart_items/:id',  to: 'cart_items#destroy', as: 'cart_item'
 
-  # Orders 
-  get 'orders',      to: 'orders#index', as: 'orders'
+  # Orders
+  get 'orders', to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
 
+  # NEW review form for a specific lighthouse
+  get '/lighthouses/:lighthouse_id/reviews/new', to: 'reviews#new', as: 'new_lighthouse_review'
+
+  # CREATE review for a specific lighthouse
+  post '/lighthouses/:lighthouse_id/reviews', to: 'reviews#create', as: 'lighthouse_reviews'
 end
