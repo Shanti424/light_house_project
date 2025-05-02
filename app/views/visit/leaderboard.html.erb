@@ -1,0 +1,70 @@
+<h1 style="text-align: center; font-family: Arial, sans-serif; color: #333;">Scavenger Hunt Leaderboard</h1>
+
+<table style="width: 80%; margin: 20px auto; border-collapse: collapse; font-family: Arial, sans-serif; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+  <thead>
+    <tr style="background-color:rgb(183, 142, 227); color: white; text-align: left;">
+      <th style="padding: 12px; border: 1px solid #ddd;">Rank</th>
+      <th style="padding: 12px; border: 1px solid #ddd;">User</th>
+      <th style="padding: 12px; border: 1px solid #ddd;">Total Visits</th>
+      <th style="padding: 12px; border: 1px solid #ddd;">Total Images</th>
+      <th style="padding: 12px; border: 1px solid #ddd;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @leaderboard.each_with_index do |user, index| %>
+      <tr style="<%= index.even? ? 'background-color: #f9f9f9;' : 'background-color: #ffffff;' %>">
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><%= index + 1 %></td>
+        <td style="padding: 12px; border: 1px solid #ddd;"><%= user.email %></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><%= user.total_visits %></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;"><%= user.total_images %></td>
+        <td style="padding: 12px; border: 1px solid #ddd; text-align: center;">
+          <a href="<%= user_images_path(user_id: user.id) %>" style="color:rgb(169, 89, 215); text-decoration: none; font-weight: bold;">View Uploaded Images</a>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div style="text-align: center; margin-bottom: 20px;">
+  <%= link_to 'Go Back', hunt_path, style: "
+    display: inline-block;
+    background: linear-gradient(45deg,rgb(246, 158, 131),rgb(77, 161, 230));
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  ", onmouseover: "this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 12px rgba(0, 0, 0, 0.3)'", 
+     onmouseout: "this.style.transform='scale(1)'; this.style.boxShadow='0 4px 8px rgba(0, 0, 0, 0.2)'" %>
+</div>
+
+<style>
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+  }
+  table th {
+    background-color:rgb(167, 127, 226);
+    color: white;
+    text-align: left;
+  }
+  table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  table tr:hover {
+    background-color: #f1f1f1;
+  }
+  table a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  table a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+
+
