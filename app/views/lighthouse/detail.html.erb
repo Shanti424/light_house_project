@@ -35,6 +35,16 @@
     <% end %>
   </div>
   <% end %>
+
+      <% if @user_visit %>
+        <div class="alert alert-info mt-4">
+          <strong>You have scheduled a visit on:</strong> <%= @user_visit.visit_date.strftime('%B %d, %Y') %>
+        </div>
+      <% else %>
+        <div class="mt-4">
+          <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
+        </div>
+      <% end %>
       <div class="mt-4">
         <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
         <%= button_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary " %>
