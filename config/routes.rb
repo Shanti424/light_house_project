@@ -52,4 +52,11 @@ Rails.application.routes.draw do
 
   # CREATE review for a specific lighthouse
   post '/lighthouses/:lighthouse_id/reviews', to: 'reviews#create', as: 'lighthouse_reviews'
+  delete '/lighthouses/:lighthouse_id/reviews/:id', to: 'reviews#destroy', as: 'lighthouse_review'
+
+  # Define the route for 'Plan a Visit' page
+  get 'lighthouses/:id/plan_visit', to: 'lighthouse#plan_visit', as: 'plan_visit'
+
+  # Define the route to handle the 'Schedule a Visit' form submission
+  post 'lighthouses/:id/schedule_visit', to: 'lighthouse#schedule_visit', as: 'schedule_visit'
 end
