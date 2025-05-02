@@ -59,4 +59,6 @@ Rails.application.routes.draw do
 
   # Define the route to handle the 'Schedule a Visit' form submission
   post 'lighthouses/:id/schedule_visit', to: 'lighthouse#schedule_visit', as: 'schedule_visit'
+
+  delete '/lighthouses/:id/cancel_visit', to: 'lighthouse#cancel_visit', as: 'cancel_visit'
 end

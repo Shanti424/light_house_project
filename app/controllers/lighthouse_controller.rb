@@ -63,4 +63,18 @@ class LighthouseController < ApplicationController
       render :plan_visit # Re-render the plan visit form if there's an error
     end
   end
+
+  def cancel_visit
+    @lighthouse = Lighthouse.find(params[:id])
+    visit = @lighthouse.visits.find_by(user: current_user)
+
+    if visit
+      visit.destroy
+      flash[:notice] = 'Visit canceled successfully.'
+    else
+      flash[:alert] = 'No visit found to cancel.'
+    end
+
+    redirect_to home_path(@lighthouse)
+  end
 end
