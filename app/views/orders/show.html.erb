@@ -8,5 +8,18 @@
     <li class="list-group-item">
       <%= item.lighthouse.name %> – Quantity: <%= item.quantity %>
     </li>
+    <%= link_to "Add Review", new_lighthouse_review_path(item.lighthouse), class: "btn btn-sm btn-primary" %>
+    </div>
+    <h3>Reviews</h3>
+<% item.lighthouse.reviews.each do |review| %>
+  <div class="border p-2 mb-2">
+    <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
+    <p><%= review.content %></p>
+      <% if review.user == current_user %>
+      <%= button_to "Delete", lighthouse_review_path(item.lighthouse, review), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+    <% end %>
+  </div>
+
+  <% end %>
   <% end %>
 </ul>

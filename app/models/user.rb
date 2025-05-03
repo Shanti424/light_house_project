@@ -24,17 +24,21 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-
   has_many :lighthouses
 
   has_one :cart, dependent: :destroy
   after_create :create_cart
   has_many :orders
-       
+  has_many :plan_visits
+
   private
-       
+
   def create_cart
-  Cart.create(user: self)
+    Cart.create(user: self)
   end
+
+
+
+  has_many :visits
 
 end

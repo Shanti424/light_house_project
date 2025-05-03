@@ -21,6 +21,7 @@
           </div>
         </div>
       </div>
+
     <% end %>
   </div>
 <% else %>
@@ -28,3 +29,24 @@
     You haven't purchased any lighthouses that are eligible for registration.
   </div>
 <% end %>
+
+    </div>
+  <% end %>
+</div>
+
+
+<div style="text-align: center; margin-bottom: 20px;">
+  <%= link_to 'Go Back', hunt_path, style: "
+    display: inline-block;
+    background: linear-gradient(45deg,rgb(246, 158, 131),rgb(77, 161, 230));
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  ", onmouseover: "this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 12px rgba(0, 0, 0, 0.3)'", 
+     onmouseout: "this.style.transform='scale(1)'; this.style.boxShadow='0 4px 8px rgba(0, 0, 0, 0.2)'" %>
+</div>
+
