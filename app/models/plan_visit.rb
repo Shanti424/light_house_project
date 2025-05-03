@@ -2,7 +2,7 @@
 
 # == Schema Information
 #
-# Table name: visits
+# Table name: plan_visits
 #
 #  id            :bigint           not null, primary key
 #  visit_date    :date
@@ -13,15 +13,15 @@
 #
 # Indexes
 #
-#  index_visits_on_lighthouse_id  (lighthouse_id)
-#  index_visits_on_user_id        (user_id)
+#  index_plan_visits_on_lighthouse_id  (lighthouse_id)
+#  index_plan_visits_on_user_id        (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (lighthouse_id => lighthouses.id)
 #  fk_rails_...  (user_id => users.id)
 #
-class Visit < ApplicationRecord
+class PlanVisit < ApplicationRecord
   belongs_to :user
   belongs_to :lighthouse
 
