@@ -32,10 +32,14 @@
           </a>
           <ul class="dropdown-menu">
 
-            <li><a class="dropdown-item" href="#"> Profile </a></li>
+
+            <li><%= link_to "Account", account_path, class: "dropdown-item" %></li>
+
+            <li><a class="dropdown-item" href="#"> Wishlist</a></li>
             <% if user_signed_in? %>
   <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
 <% end %>
+
 
                
           <% if user_signed_in? %>
@@ -100,8 +104,10 @@
 
        <% if user_signed_in? %>
          
-            <%= link_to "Hi, #{current_user.email}", edit_user_registration_path,
-                        class: "nav-link #{active_class(edit_user_registration_path)} btn btn-link" %>
+            <%# <%= link_to "Hi, #{current_user.email}", edit_user_registration_path,
+                        class: "nav-link #{active_class(edit_user_registration_path)} btn btn-link" %> 
+
+                        <button class="nav-link btn btn-link">Hi, <%= current_user.email %></button>
      
         <% end %>
 

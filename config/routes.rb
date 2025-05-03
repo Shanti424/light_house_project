@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'users/account'
   get 'reviews/new'
   get 'reviews/create'
   devise_for :vendors
@@ -77,4 +78,9 @@ Rails.application.routes.draw do
   post 'lighthouses/:id/schedule_visit', to: 'lighthouse#schedule_visit', as: 'schedule_visit'
 
   delete '/lighthouses/:id/cancel_visit', to: 'lighthouse#cancel_visit', as: 'cancel_visit'
+
+
+  #account page
+  get 'account', to: 'users#account', as: :account
+
 end
