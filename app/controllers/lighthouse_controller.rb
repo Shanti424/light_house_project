@@ -39,7 +39,7 @@ class LighthouseController < ApplicationController
   def detail
     @lighthouse = Lighthouse.find(params[:id])
 
-    @user_visit = @lighthouse.visits.find_by(user: current_user)
+    @user_visit = @lighthouse.plan_visits.find_by(user: current_user)
     render :detail
   end
 
@@ -54,7 +54,7 @@ class LighthouseController < ApplicationController
     visit_date = params[:visit_date] # Get the selected date from the form
 
     # Assuming you have a Visit model to save the visit details
-    visit = Visit.new(user: current_user, lighthouse: @lighthouse, visit_date: visit_date)
+    visit = PlanVisit.new(user: current_user, lighthouse: @lighthouse, visit_date: visit_date)
 
     if visit.save
       redirect_to home_path(@lighthouse), notice: "Your visit has been scheduled for #{visit_date}."
@@ -66,7 +66,7 @@ class LighthouseController < ApplicationController
 
   def cancel_visit
     @lighthouse = Lighthouse.find(params[:id])
-    visit = @lighthouse.visits.find_by(user: current_user)
+    visit = @lighthouse.plan_visits.find_by(user: current_user)
 
     if visit
       visit.destroy
