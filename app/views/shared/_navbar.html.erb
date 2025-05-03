@@ -33,7 +33,10 @@
           <ul class="dropdown-menu">
 
             <li><a class="dropdown-item" href="#"> Profile </a></li>
-            <li><a class="dropdown-item" href="#"> Wishlist</a></li>
+            <% if user_signed_in? %>
+  <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
+<% end %>
+
                
           <% if user_signed_in? %>
          

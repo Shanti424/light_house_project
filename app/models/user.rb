@@ -23,9 +23,11 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-
          
   has_many :lighthouses,  dependent: :destroy
+  has_many :wishlist_items
+  has_many :wishlisted_lighthouses, through: :wishlist_items, source: :lighthouse
+
 
   has_one :cart, dependent: :destroy
   after_create :create_cart

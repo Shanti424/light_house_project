@@ -52,6 +52,8 @@ class Lighthouse < ApplicationRecord
   has_many :order_items, dependent: :destroy
 
   belongs_to :user, optional: true
+  has_many :wishlist_items
+  has_many :users_who_wishlisted, through: :wishlist_items, source: :user
 
 
   has_many :order_items
