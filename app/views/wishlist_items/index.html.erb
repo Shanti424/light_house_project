@@ -6,6 +6,7 @@
       <h5 class="card-title"><%= lighthouse.name %></h5>
       <p class="card-text"><%= lighthouse.description %></p>
       <%= link_to "Details", lighthouse_detail_path(lighthouse), class: "btn btn-primary" %>
+        <%= button_to "Remove", wishlist_item_path(lighthouse), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
 
 
     </div>
