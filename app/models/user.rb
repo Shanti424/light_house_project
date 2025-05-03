@@ -36,4 +36,9 @@ class User < ApplicationRecord
   def create_cart
     Cart.create(user: self)
   end
+
+
+
+  has_many :visits
+
 end

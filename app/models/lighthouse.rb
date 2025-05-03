@@ -51,8 +51,14 @@ class Lighthouse < ApplicationRecord
   belongs_to :vendor
 
   belongs_to :user, optional: true
+
+
+  has_many :visits, dependent: :destroy
+  
+
   has_many :reviews
   has_many :plan_visits
+
   validates :name, :price, :power_source, :beacon_range, presence: true
   # validation that it is true or false
   validates :registered_for_hunt, inclusion: { in: [true, false] }
