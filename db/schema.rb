@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema[7.1].define(version: 2025_05_03_061649) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -162,6 +163,15 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_03_061649) do
     t.index ["user_id"], name: "index_visits_on_user_id"
   end
 
+  create_table "wishlist_items", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "lighthouse_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lighthouse_id"], name: "index_wishlist_items_on_lighthouse_id"
+    t.index ["user_id"], name: "index_wishlist_items_on_user_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "cart_items", "carts"
@@ -178,4 +188,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_03_061649) do
   add_foreign_key "reviews", "users"
   add_foreign_key "visits", "lighthouses"
   add_foreign_key "visits", "users"
+  add_foreign_key "wishlist_items", "lighthouses"
+  add_foreign_key "wishlist_items", "users"
 end

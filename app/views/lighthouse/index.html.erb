@@ -18,10 +18,13 @@
             <p class="card-text"><%= lighthouse.description %></p>
 
             <div class="d-flex justify-content-between mt-4">
-              <%= link_to "Details", lighthouse_detail_path(lighthouse.id), class: "btn btn-outline-primary" %>
+            <%= link_to "Details", lighthouse_detail_path(lighthouse), class: "btn btn-outline-primary" %>
+
 
 
               <%= button_to "Add to Cart", cart_items_path(lighthouse_id: lighthouse.id), method: :post, class: "btn btn-primary" %>
+              <%= button_to "Add to Wishlist", wishlist_items_path(lighthouse_id: lighthouse.id), method: :post, class: "btn btn-outline-secondary" %>
+
             </div>
           </div>
         </div>
