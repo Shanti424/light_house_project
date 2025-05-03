@@ -36,7 +36,6 @@ Rails.application.routes.draw do
   get 'hunt', to: 'hunt#index', as: 'hunt'
   get 'hunt/register', to: 'hunt#register_lighthouse', as: 'register_hunt'
   post 'hunt/register', to: 'hunt#register', as: 'register' # Register for hunt
-
   get 'hunt/registered', to: 'hunt#view_registered', as: 'view_registered' # View registered lighthouse page
 
   # Routes for declaring visits
@@ -78,7 +77,12 @@ Rails.application.routes.draw do
   delete '/lighthouses/:id/cancel_visit', to: 'lighthouse#cancel_visit', as: 'cancel_visit'
 
 
-  #account page
-  get 'account', to: 'users#account', as: :account
+  
+  #account view page
+  get 'account', to: 'users#account', as: 'account'
+  get 'account/edit', to: 'users#account_edit', as: 'account_edit'
+  put 'account/edit', to: 'users#account_update', as: 'account_update'
+
+
 
 end
