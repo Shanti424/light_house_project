@@ -14,17 +14,18 @@
     </div>
   <% end %>
 </div>
+
 <div style="text-align: center; margin-bottom: 20px;">
-  <a href="javascript:history.back()" style="
+  <%= link_to 'Go Back', hunt_path, style: "
     display: inline-block;
-    background-color:rgb(109, 159, 216);
+    background: linear-gradient(45deg,rgb(246, 158, 131),rgb(77, 161, 230));
     color: #fff;
     text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    transition: background-color 0.3s ease;">
-    Go Back
-  </a>
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  ", onmouseover: "this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 12px rgba(0, 0, 0, 0.3)'", 
+     onmouseout: "this.style.transform='scale(1)'; this.style.boxShadow='0 4px 8px rgba(0, 0, 0, 0.2)'" %>
 </div>
