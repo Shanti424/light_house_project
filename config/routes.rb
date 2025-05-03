@@ -27,6 +27,8 @@ Rails.application.routes.draw do
   patch '/lighthouses/:id', to: 'lighthouses#update'
   put '/lighthouses/:id', to: 'lighthouses#update'
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
+  resources :wishlist_items, only: [:create]
+  get 'wishlist', to: 'wishlist_items#index', as: 'wishlist'
 
 
 
