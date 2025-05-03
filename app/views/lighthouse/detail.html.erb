@@ -50,7 +50,10 @@
         </div>
       <% end %>
       <div class="mt-4">
-        <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+
+        <% unless @lighthouse.registered_for_hunt %>
+           <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+        <% end %>
         <%= button_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary " %>
       </div>
     </div>

@@ -4,8 +4,14 @@ class HuntController < ApplicationController
     render :index
   end
 
+
+    
   def register_lighthouse
-    @lighthouses = current_user.lighthouses.where(registered_for_hunt: false)
+    @lighthouses = Lighthouse
+    .joins(order_items: { order: :user })
+    .where(orders: { user_id: current_user.id })
+    .where(registered_for_hunt: false)
+    .distinct
     render :register
   end
 
