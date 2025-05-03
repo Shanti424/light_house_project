@@ -17,8 +17,10 @@ vendor = Vendor.create!(
 # Create Users
 user1 = User.create!(
   email:    'shanti@example.com',
-  password: 'password'
-)
+  password: 'password',
+  firstname: 'shanti',
+  lastname:'tamang'
+  )
 
 user2 = User.create!(
   email:    'john_doe@example.com',

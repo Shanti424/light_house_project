@@ -1,0 +1,24 @@
+<div class="max-w-md mx-auto mt-10">
+  <div class="bg-white shadow-md rounded-2xl p-6">
+    <!-- Account Details -->
+    <h1 class="text-2xl font-bold text-gray-800 mb-4 text-center">Account Details</h1>
+     <img src="https://cdn3.iconfinder.com/data/icons/communication-social-media-1/24/account_profile_user_contact_person_avatar_placeholder-512.png" alt="Profile Picture" 
+           class="w-32 h-32 rounded-full shadow-md">
+    <div class="space-y-3">
+      <p class="text-gray-600">
+        <strong>Email:</strong> <span class="text-gray-800"><%= current_user.email %></span>
+      </p>
+      <p class="text-gray-600">
+        <strong>Firstname:</strong> <span class="text-gray-800"><%= current_user.firstname %></span>
+      </p>
+      <p class="text-gray-600">
+        <strong>Lastname:</strong> <span class="text-gray-800"><%= current_user.lastname %></span>
+      </p>
+    </div>
+    <!-- Buttons -->
+    <div class="flex justify-between mt-6">
+      <%= link_to 'Edit Account', edit_user_registration_path, class: "btn btn-primary px-4 py-2 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600" %>
+      <%= link_to 'Delete Account', "#", class: "btn btn-danger px-4 py-2 bg-red-500 text-white rounded-lg shadow hover:bg-red-600", data: { confirm: "Are you sure you want to delete your account?" } %>
+    </div>
+  </div>
+</div>
