@@ -10,11 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-
-
-ActiveRecord::Schema[7.1].define(version: 2025_05_01_202857) do
-
-
+ActiveRecord::Schema[7.1].define(version: 2025_05_03_020918) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -174,13 +170,10 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_01_202857) do
   add_foreign_key "order_items", "lighthouses"
   add_foreign_key "order_items", "orders"
   add_foreign_key "orders", "users"
-
-  add_foreign_key "visits", "lighthouses"
-  add_foreign_key "visits", "users"
-
   add_foreign_key "plan_visits", "lighthouses"
   add_foreign_key "plan_visits", "users"
   add_foreign_key "reviews", "lighthouses"
   add_foreign_key "reviews", "users"
-
+  add_foreign_key "visits", "lighthouses"
+  add_foreign_key "visits", "users"
 end
