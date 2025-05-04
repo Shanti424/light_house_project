@@ -42,6 +42,6 @@ class Visit < ApplicationRecord
 
     self.visit_count += 1 if remarks.present?
     self.image_count += 1 if image.attached?
-    update_columns(visit_count: visit_count, image_count: image_count) # Save directly without triggering callbacks
+    update_columns(visit_count: visit_count, image_count: image_count) 
   end
 end

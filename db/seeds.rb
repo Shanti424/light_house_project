@@ -16,15 +16,17 @@ vendor = Vendor.create!(
 
 # Create Users
 user1 = User.create!(
-  email:    'shanti@example.com',
+  email:    'shanti@email.com',
   password: 'password',
   firstname: 'shanti',
   lastname:'tamang'
   )
 
 user2 = User.create!(
-  email:    'john_doe@example.com',
-  password: 'secure_password'
+  email:    'alice@email.com',
+  password: 'password',
+  firstname: 'alice',
+  lastname:'bob'
 )
 
 # Create Lighthouses and associate them with users

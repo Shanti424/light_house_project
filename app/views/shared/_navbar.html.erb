@@ -12,7 +12,7 @@
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
       <li class="nav-item">
       <%= link_to "Home", home_path, class: "nav-link active", "aria-current": "page" %>
-    </li>
+</li>
         <li class="nav-item">
           <%# <a class="nav-link" href="#">Scavenger Hunt</a> %>
           <%= link_to 'Scavenger Hunt', hunt_path, class: 'nav-link' %>
@@ -22,9 +22,7 @@
         <%= link_to "Purchase History", orders_path, class: "nav-link" %>
         </li>
 
-        <li class="nav-item">
-  <%= link_to "Vendor Login", new_vendor_session_path, class: "nav-link" %>
-</li>
+    
 
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -102,15 +100,12 @@
       <% end %>
 
 
-       <% if user_signed_in? %>
-         
-            <%# <%= link_to "Hi, #{current_user.email}", edit_user_registration_path,
-                        class: "nav-link #{active_class(edit_user_registration_path)} btn btn-link" %> 
-
+       <% if user_signed_in? %>   
                         <button class="nav-link btn btn-link">Hi, <%= current_user.email %></button>
-     
         <% end %>
-
+    <li class="nav-item">
+  <%= link_to "Vendor Login", new_vendor_session_path, class: "nav-link" %>
+</li>
     </div>
   </div>
 </nav>
