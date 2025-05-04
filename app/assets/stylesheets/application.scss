@@ -31,3 +31,40 @@ main {
 .alert-dismissible {
   padding-left: $alert-dismissible-padding-r;
 }
+body {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: 'Arial', sans-serif;
+}
+.navbar {
+  background: linear-gradient(135deg, #1f4037, #99f2c8) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .dropdown-item {
+  color: white !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .dropdown-item:hover {
+  color: black !important;
+  background-color: #ffe082 !important;
+}
+
+
+.navbar .btn-link {
+  color: white !important;
+}
+
+.btn {
+  border-radius: 20px;
+}
+.dropdown-menu {
+  background-color: #1f4037 !important; // dark green background
+  border: none;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+}
