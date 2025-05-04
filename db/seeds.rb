@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-
+require 'faker'
 Lighthouse.destroy_all
 Vendor.destroy_all
 User.destroy_all
@@ -30,6 +30,7 @@ user2 = User.create!(
 )
 
 # Create Lighthouses and associate them with users
+
 Lighthouse.create!([
 
                      {
@@ -93,6 +94,27 @@ Lighthouse.create!([
                        registered_for_hunt: false
                      }
                    ])
+# Add 20 more diverse lighthouses for visual richness in the feed
+image_names = (1..19).map { |i| "l#{i}.avif" }
+
+19.times do |i|
+  Lighthouse.create!(
+    name: "Lighthouse #{i + 1}",
+    description: Faker::Lorem.sentence(word_count: 12),
+    address: Faker::Address.city,
+    price: rand(100..1000),
+    height: rand(50..250),
+    beacon_range: rand(10..30),
+    power_source: %w[solar gas electric].sample,
+    living_quarters: [true, false].sample,
+    foghorn_equiptted: [true, false].sample,
+    image_url: image_names[i % image_names.length],
+    vendor: Vendor.first,
+    user: User.all.sample,
+    registered_for_hunt: false
+  )
+end
+
 
 puts 'Seed data created successfully!'
 
