@@ -1,4 +1,5 @@
-<nav class="navbar navbar-expand-lg bg-light">
+<nav class="navbar navbar-expand-lg">
+
   <div class="container-fluid">
     <%= link_to "Lighthouse Marketplace", home_path, class: "navbar-brand" %>
 
@@ -33,7 +34,6 @@
 
             <li><%= link_to "Account", account_path, class: "dropdown-item" %></li>
 
-            <li><a class="dropdown-item" href="#"> Wishlist</a></li>
             <% if user_signed_in? %>
   <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
 <% end %>

@@ -1,4 +1,4 @@
-<h1 class="text-center my-4">All Lighthouses</h1>
+
 
 <div class="container">
   <div class="row">
@@ -7,7 +7,11 @@
         <div class="card h-100 shadow-sm">
 
           <% if lighthouse.image_url.present? %>
-            <%= image_tag asset_path(lighthouse.image_url), class: "card-img-top", alt: lighthouse.name, width: "100%" %>
+            <%= image_tag asset_path(lighthouse.image_url),
+              class: "card-img-top img-fluid rounded-top",
+              alt: lighthouse.name,
+              style: "height: 200px; object-fit: cover;" %>
+
           <% end %>
 
           <div class="card-body">

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-
+require 'faker'
 Lighthouse.destroy_all
 Vendor.destroy_all
 User.destroy_all
@@ -30,6 +30,7 @@ user2 = User.create!(
 )
 
 # Create Lighthouses and associate them with users
+
 Lighthouse.create!([
 
                      {
@@ -57,7 +58,7 @@ Lighthouse.create!([
                        power_source:      'electric',
                        living_quarters:   false,
                        foghorn_equiptted: true,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'l20.avif',
                        vendor:            vendor,
                        user:              user1,  # Assign user2 to this lighthouse
                        registered_for_hunt: false
@@ -72,7 +73,7 @@ Lighthouse.create!([
                        power_source:      'gas',
                        living_quarters:   true,
                        foghorn_equiptted: false,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'l21.avif',
                        vendor:            vendor,
                        user:              user1,  # Assign user1 to this lighthouse
                        registered_for_hunt: false
@@ -87,12 +88,56 @@ Lighthouse.create!([
                        power_source:      'solar',
                        living_quarters:   true,
                        foghorn_equiptted: true,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'l22.avif',
                        vendor:            vendor,
                        user:              user2,  # Assign user2 to this lighthouse
                        registered_for_hunt: false
                      }
                    ])
+# Add 20 more diverse lighthouses for visual richness in the feed
+image_names = (1..19).map { |i| "l#{i}.avif" }
+
+lighthouse_names = [
+  "Cape Serenity Light",
+  "Stormwatch Beacon",
+  "Azure Coast Lighthouse",
+  "Eagle Point Light",
+  "Coral Reef Tower",
+  "Silver Bay Beacon",
+  "Twilight Edge Light",
+  "Golden Horizon Light",
+  "Mooncliff Tower",
+  "Windward Watch",
+  "Starfall Lighthouse",
+  "Whispering Shore Beacon",
+  "Oceancrest Light",
+  "Rockspire Beacon",
+  "Beacon of Tranquility",
+  "Northwind Light",
+  "Sunset Bluff Tower",
+  "Harborhold Beacon",
+  "Frostcape Light"
+]
+
+19.times do |i|
+  Lighthouse.create!(
+    name: lighthouse_names[i],
+    description: Faker::Lorem.sentence(word_count: 12),
+    address: Faker::Address.city,
+    price: rand(100..1000),
+    height: rand(50..250),
+    beacon_range: rand(10..30),
+    power_source: %w[solar gas electric].sample,
+    living_quarters: [true, false].sample,
+    foghorn_equiptted: [true, false].sample,
+    image_url: image_names[i % image_names.length],
+    vendor: Vendor.first,
+    user: User.all.sample,
+    registered_for_hunt: false
+  )
+end
+
+
 
 puts 'Seed data created successfully!'
 
