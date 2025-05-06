@@ -31,31 +31,41 @@
     <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
     <p><%= review.content %></p>
       <% if review.user == current_user %>
-      
+      #review
     <% end %>
   </div>
   <% end %>
+<div class="mt-4">
+  <% purchased = current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
 
-      <% if @user_visit %>
-        <div class="alert alert-info mt-4">
-          <strong>You have scheduled a visit on:</strong> <%= @user_visit.visit_date.strftime('%B %d, %Y') %>
-            <%= button_to 'Cancel Visit', cancel_visit_path(@lighthouse),
-        method: :delete,
-        data: { confirm: 'Are you sure you want to cancel your visit?' },
-        class: 'btn btn-danger' %>
-        </div>
-      <% else %>
-        <div class="mt-4">
-          <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
-        </div>
-      <% end %>
-      <div class="mt-4">
+  <% unless purchased %>
+    <div class="d-flex flex-wrap gap-2">
+      <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+      <%= button_to "Add to Wishlist", wishlist_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-outline-dark" %>
 
-        <% unless current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
-           <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
-        <% end %>
-        <%= link_to "← Back to All Lighthouses", home_path, class: "btn btn-secondary mt-3" %>
+      <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-success" %>
+    </div>
+  <% end %>
+
+  <% if purchased && @user_visit %>
+    <div class="alert alert-info mt-4">
+      <strong>You have scheduled a visit on:</strong> <%= @user_visit.visit_date.strftime('%B %d, %Y') %>
+      <div class="mt-2">
+        <%= button_to 'Cancel Visit', cancel_visit_path(@lighthouse),
+                      method: :delete,
+                      data: { confirm: 'Are you sure you want to cancel your visit?' },
+                      class: 'btn btn-danger' %>
       </div>
+    </div>
+  <% end %>
+
+  <div class="mt-4">
+    <%= link_to "← Back to All Lighthouses", home_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+
+
     </div>
   </div>
 </div>

@@ -30,7 +30,7 @@ Rails.application.routes.draw do
   delete '/lighthouses/:id', to: 'lighthouses#destroy'
   resources :wishlist_items, only: [:create, :destroy]
   get 'wishlist', to: 'wishlist_items#index', as: 'wishlist'
-
+  delete 'account/delete', to: 'users#destroy', as: 'account_delete'
 
 
 
