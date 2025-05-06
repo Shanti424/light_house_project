@@ -28,20 +28,8 @@ class Visit < ApplicationRecord
   has_one_attached :image
 
   # Validations
-  validates :remarks, presence: true, if: -> { image.attached? }
+  validates :remarks, presence: true
+  validates :image, presence: true 
   validates :visit_count, :image_count, numericality: { greater_than_or_equal_to: 0 }
-
-  # Increment counts after creation
-  after_create :increment_counts
-
-  private
-
-  def increment_counts
-    self.visit_count ||= 0
-    self.image_count ||= 0
-
-    self.visit_count += 1 if remarks.present?
-    self.image_count += 1 if image.attached?
-    update_columns(visit_count: visit_count, image_count: image_count) 
-  end
 end
+
