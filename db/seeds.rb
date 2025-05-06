@@ -39,7 +39,7 @@ Lighthouse.create!([
                        power_source:      'solar',
                        living_quarters:   true,
                        foghorn_equiptted: true,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'Lighthouse_1.png',
                        vendor:            vendor,
                        user:              user1,  # Assign user1 to this lighthouse
                        registered_for_hunt: false
@@ -54,7 +54,7 @@ Lighthouse.create!([
                        power_source:      'electric',
                        living_quarters:   false,
                        foghorn_equiptted: true,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'Lighthouse_1.png',
                        vendor:            vendor,
                        user:              user1,  # Assign user2 to this lighthouse
                        registered_for_hunt: false
@@ -69,7 +69,7 @@ Lighthouse.create!([
                        power_source:      'gas',
                        living_quarters:   true,
                        foghorn_equiptted: false,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'Lighthouse_1.png',
                        vendor:            vendor,
                        user:              user1,  # Assign user1 to this lighthouse
                        registered_for_hunt: false
@@ -84,7 +84,7 @@ Lighthouse.create!([
                        power_source:      'solar',
                        living_quarters:   true,
                        foghorn_equiptted: true,
-                       image_url:         'lighthouse_1.png',
+                       image_url:         'Lighthouse_1.png',
                        vendor:            vendor,
                        user:              user2,  # Assign user2 to this lighthouse
                        registered_for_hunt: false
