@@ -10,7 +10,7 @@
             <p class="card-text"><%= truncate(lighthouse.description, length: 120) %></p>
 
             <%= button_to 'Register for Hunt', register_path(lighthouse_id: lighthouse.id), method: :post, class: 'btn btn-success btn-sm w-100 mb-2' %>
-            <%= link_to 'View Details', lighthouse_path(lighthouse), class: 'btn btn-outline-primary btn-sm w-100' %>
+            <%= link_to 'View Details', lighthouse_detail_path(lighthouse), class: 'btn btn-outline-primary btn-sm w-100' %>
 
             
             
