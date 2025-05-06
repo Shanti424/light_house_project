@@ -160,8 +160,6 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_06_062132) do
     t.integer "image_count", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.date "date_of_birth"
-    t.string "address"
     t.index ["lighthouse_id"], name: "index_visits_on_lighthouse_id"
     t.index ["user_id"], name: "index_visits_on_user_id"
   end
