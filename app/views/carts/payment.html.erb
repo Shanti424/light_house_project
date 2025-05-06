@@ -47,23 +47,25 @@
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Format card number input
+  document.addEventListener("turbo:load", function () {
     const cardInput = document.getElementById("card_number_input");
-    cardInput.addEventListener("input", function () {
-      let value = cardInput.value.replace(/\D/g, "").substring(0, 16); // Digits only, max 16
-      let sections = value.match(/.{1,4}/g); // Break into groups of 4
-      cardInput.value = sections ? sections.join(" ") : "";
-    });
+    if (cardInput) {
+      cardInput.addEventListener("input", function () {
+        let value = cardInput.value.replace(/\D/g, "").substring(0, 16); // Digits only
+        let sections = value.match(/.{1,4}/g); // Group every 4 digits
+        cardInput.value = sections ? sections.join(" ") : "";
+      });
+    }
 
-    // Format expiration date input
     const expInput = document.getElementById("expiration_date_input");
-    expInput.addEventListener("input", function () {
-      let value = expInput.value.replace(/\D/g, "").substring(0, 4); // Digits only, max 4
-      if (value.length > 2) {
-        value = value.substring(0, 2) + "/" + value.substring(2);
-      }
-      expInput.value = value;
-    });
+    if (expInput) {
+      expInput.addEventListener("input", function () {
+        let value = expInput.value.replace(/\D/g, "").substring(0, 4); // Digits only
+        if (value.length > 2) {
+          value = value.substring(0, 2) + "/" + value.substring(2);
+        }
+        expInput.value = value;
+      });
+    }
   });
 </script>
