@@ -52,7 +52,7 @@ two:
   description: "A modern lighthouse on the cliff."
   living_quarters: false
   foghorn_equiptted: true
-  registered_for_hunt: true
+  registered_for_hunt: false
   vendor: one
   user: two
 
