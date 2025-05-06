@@ -28,9 +28,11 @@ class LighthouseController < ApplicationController
 
   def search
     query = params[:query]
-    @lighthouses = Lighthouse.where('name ILIKE ?', "%#{query}%")
+    @lighthouses = Lighthouse.where(sold: false).where('name ILIKE ?', "%#{query}%")
     render :index
   end
+  
+  
 
   def show
     @lighthouse = Lighthouse.find(params[:id])
