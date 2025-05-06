@@ -6,24 +6,7 @@
 
 
 
-    <!-- Flash Alert for No Changes -->
-    <% if flash.now[:alert] %>
-      <div style="color: #856404; background-color: #fff3cd; padding: 15px; border: 1px solid #ffeeba; border-radius: 5px; margin-bottom: 20px;">
-        <strong><%= flash.now[:alert] %></strong>
-      </div>
-    <% end %>
-
-    <!-- Error Messages for all fields -->
-    <% if @user.errors.any? %>
-      <div style="color: #721c24; background-color: #f8d7da; padding: 15px; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 20px;">
-        <strong>Please fix the following errors:</strong>
-        <ul style="margin-top: 10px; padding-left: 20px;">
-          <% @user.errors.full_messages.each do |msg| %>
-            <li style="margin-bottom: 5px;"><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+  
 
     <!-- Input Fields with Individual Error Messages -->
     <div style="margin-bottom: 20px;">
