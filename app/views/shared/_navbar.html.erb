@@ -90,7 +90,9 @@
 
 <%= form_with url: lighthouse_search_path, method: :get, local: true, class: "d-flex" do %>
   <%= text_field_tag :query, params[:query], placeholder: "Search...", class: "form-control me-2", aria: { label: "Search" } %>
-  <button class="btn btn-outline-success" type="submit">Search</button>
+    <button class="btn btn-outline-light" type="submit">
+       <span class="fs-5">🔍</span>
+    </button>
 <% end %>
 
 
