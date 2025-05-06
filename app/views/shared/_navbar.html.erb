@@ -32,7 +32,7 @@
           <ul class="dropdown-menu">
 
 
-            <li><%= link_to "Account", account_path, class: "dropdown-item" %></li>
+            <li><%= link_to "Profile", account_path, class: "dropdown-item" %></li>
 
             <% if user_signed_in? %>
   <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
@@ -88,10 +88,11 @@
 </li>
 
 
-      <%= form_with url: lighthouse_search_path, method: :get, local: true, class: "d-flex" do %>
-        <%= text_field_tag :query, params[:query], placeholder: "Search...", class: "form-control me-2", aria: { label: "Search" } %>
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      <% end %>
+<%= form_with url: lighthouse_search_path, method: :get, local: true, class: "d-flex" do %>
+  <%= text_field_tag :query, params[:query], placeholder: "Search...", class: "form-control me-2", aria: { label: "Search" } %>
+  <button class="btn btn-outline-success" type="submit">Search</button>
+<% end %>
+
 
 
       <% if user_signed_in? %>

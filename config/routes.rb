@@ -14,10 +14,10 @@ Rails.application.routes.draw do
   # resources :lighthouses
   # root to: 'lighthouses#index'
   root to: redirect('/lighthouse')
+  get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
   get 'lighthouse', to: 'lighthouse#index', as: 'home'
   get 'lighthouse/:id', to: 'lighthouse#detail', as: 'lighthouse_detail'
   get '/vendor', to: 'lighthouses#index', as: 'vendor'
-  get 'lighthouse/search', to: 'lighthouse#search', as: 'lighthouse_search'
 
   #vendor routes
   get '/lighthouses', to: 'lighthouses#index', as: 'lighthouses'
