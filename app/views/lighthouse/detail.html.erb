@@ -31,9 +31,20 @@
     <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
     <p><%= review.content %></p>
       <% if review.user == current_user %>
-      
+      #review
     <% end %>
   </div>
+  <% end %>
+<div class="mt-4">
+  <% purchased = current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
+
+  <% unless purchased %>
+    <div class="d-flex flex-wrap gap-2">
+      <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+      <%= button_to "Add to Wishlist", wishlist_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-outline-dark" %>
+
+      <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-success" %>
+    </div>
   <% end %>
 
       <% if @user_visit %>

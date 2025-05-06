@@ -12,16 +12,30 @@ class UsersController < ApplicationController
   
   def account_update
     if @user.update(profile_params)
-      # If the user profile is updated successfully, show a success message and redirect
       flash[:notice] = "Profile updated successfully!"
       redirect_to account_path
     else
-      # If the user profile update fails (due to validation errors, for example), 
-      # render the edit form again to show validation errors
       flash.now[:alert] = "Error updating profile. Please check the fields and try again."
-      render :account_edit
+      render :account_edit, status: :unprocessable_entity   # ✅ add this status
     end
   end
+  def destroy
+    user = current_user
+  
+    # Optional: delete associated objects explicitly if needed
+    user.cart.destroy if user.cart
+    user.wishlist_items.destroy_all
+    user.orders.destroy_all
+    user.lighthouses.destroy_all # Make sure lighthouse doesn't have hard foreign key in orders!
+  
+    user.destroy
+    sign_out user
+    redirect_to root_path, notice: 'Your account has been deleted.'
+  end
+  
+  
+  
+  
   
 
   private

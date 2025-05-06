@@ -3,8 +3,6 @@
 # Table name: visits
 #
 #  id            :bigint           not null, primary key
-#  address       :string
-#  date_of_birth :date
 #  image_count   :integer          default(0)
 #  remarks       :text
 #  visit_count   :integer          default(0)

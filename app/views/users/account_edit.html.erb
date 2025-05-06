@@ -1,65 +1,51 @@
 <div style="max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; font-family: Arial, sans-serif; background-color: #f9f9f9;">
   <h1 style="font-size: 24px; font-weight: bold; text-align: center; margin-bottom: 20px;">Edit Your Account</h1>
 
-  <%= form_for(current_user, url: account_update_path, method: :put, html: { multipart: true }) do |f| %>
+  <%= form_for(@user, url: account_update_path, method: :put, html: { multipart: true, data: { turbo: false } }) do |f| %>
 
-    <!-- Flash Alert for No Changes -->
-    <% if flash.now[:alert] %>
-      <div style="color: #856404; background-color: #fff3cd; padding: 15px; border: 1px solid #ffeeba; border-radius: 5px; margin-bottom: 20px;">
-        <strong><%= flash.now[:alert] %></strong>
-      </div>
-    <% end %>
 
-    <!-- Error Messages for all fields -->
-    <% if current_user.errors.any? %>
-      <div style="color: #721c24; background-color: #f8d7da; padding: 15px; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 20px;">
-        <strong>Please fix the following errors:</strong>
-        <ul style="margin-top: 10px; padding-left: 20px;">
-          <% current_user.errors.full_messages.each do |msg| %>
-            <li style="margin-bottom: 5px;"><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+
+
+  
 
     <!-- Input Fields with Individual Error Messages -->
     <div style="margin-bottom: 20px;">
       <label for="firstname" style="display: block; font-weight: bold; margin-bottom: 5px;">Firstname</label>
       <%= f.text_field :firstname, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" %>
-      <% if current_user.errors[:firstname].any? %>
-        <p style="color: red; font-size: 12px;"><%= current_user.errors[:firstname].first %></p>
+      <% if @user.errors[:firstname].any? %>
+        <p style="color: red; font-size: 12px;"><%= @user.errors[:firstname].first %></p>
       <% end %>
     </div>
 
     <div style="margin-bottom: 20px;">
       <label for="lastname" style="display: block; font-weight: bold; margin-bottom: 5px;">Lastname</label>
       <%= f.text_field :lastname, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" %>
-      <% if current_user.errors[:lastname].any? %>
-        <p style="color: red; font-size: 12px;"><%= current_user.errors[:lastname].first %></p>
+      <% if @user.errors[:lastname].any? %>
+        <p style="color: red; font-size: 12px;"><%= @user.errors[:lastname].first %></p>
       <% end %>
     </div>
 
     <div style="margin-bottom: 20px;">
       <label for="email" style="display: block; font-weight: bold; margin-bottom: 5px;">Email</label>
       <%= f.email_field :email, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" %>
-      <% if current_user.errors[:email].any? %>
-        <p style="color: red; font-size: 12px;"><%= current_user.errors[:email].first %></p>
+      <% if @user.errors[:email].any? %>
+        <p style="color: red; font-size: 12px;"><%= @user.errors[:email].first %></p>
       <% end %>
     </div>
 
     <div style="margin-bottom: 20px;">
       <label for="date_of_birth" style="display: block; font-weight: bold; margin-bottom: 5px;">Date of Birth</label>
       <%= f.date_field :date_of_birth, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" %>
-      <% if current_user.errors[:date_of_birth].any? %>
-        <p style="color: red; font-size: 12px;"><%= current_user.errors[:date_of_birth].first %></p>
+      <% if @user.errors[:date_of_birth].any? %>
+        <p style="color: red; font-size: 12px;"><%= @user.errors[:date_of_birth].first %></p>
       <% end %>
     </div>
 
     <div style="margin-bottom: 20px;">
       <label for="address" style="display: block; font-weight: bold; margin-bottom: 5px;">Address</label>
       <%= f.text_field :address, style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" %>
-      <% if current_user.errors[:address].any? %>
-        <p style="color: red; font-size: 12px;"><%= current_user.errors[:address].first %></p>
+      <% if @user.errors[:address].any? %>
+        <p style="color: red; font-size: 12px;"><%= @user.errors[:address].first %></p>
       <% end %>
     </div>
 
