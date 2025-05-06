@@ -15,7 +15,7 @@ class ReviewsController < ApplicationController
     if @review.save
       redirect_to home_path(@lighthouse), notice: 'Review submitted!'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -25,7 +25,7 @@ class ReviewsController < ApplicationController
       @review.destroy
       redirect_to order_path(@lighthouse), notice: 'Review deleted.'
     else
-      redirect_to lighthouse_path(@lighthouse), alert: 'You can only delete your own reviews.'
+      redirect_to order_path(@lighthouse), alert: 'You can only delete your own reviews.'
     end
   end
 

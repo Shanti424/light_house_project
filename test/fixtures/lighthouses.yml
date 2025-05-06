@@ -1,0 +1,58 @@
+alpha:
+  name: Alpha Beacon
+  address: 123 Ocean View
+  power_source: solar
+  beacon_range: 1000
+  height: 60
+  price: 100000.0
+  description: "A powerful solar-powered lighthouse."
+  living_quarters: true
+  foghorn_equiptted: true
+  registered_for_hunt: false
+  sold: false
+  vendor: one
+  user: one
+
+beta:
+  name: Beta Beacon
+  address: 456 Coastal Dr
+  power_source: electric
+  beacon_range: 800
+  height: 55
+  price: 85000.0
+  description: "Electric lighthouse, suitable for modern navigation."
+  living_quarters: false
+  foghorn_equiptted: false
+  registered_for_hunt: true
+  sold: false
+  vendor: two
+  user: one
+
+one:
+  name: "Lighthouse One"
+  address: "123 Shoreline St"
+  power_source: "Solar"
+  beacon_range: 100
+  height: 50
+  price: 2000
+  description: "A beautiful lighthouse by the sea."
+  living_quarters: true
+  foghorn_equiptted: true
+  registered_for_hunt: false
+  vendor: one
+  user: two
+
+two:
+  name: "Lighthouse Two"
+  address: "456 Coastal Rd"
+  power_source: "Wind"
+  beacon_range: 150
+  height: 75
+  price: 2500
+  description: "A modern lighthouse on the cliff."
+  living_quarters: false
+  foghorn_equiptted: true
+  registered_for_hunt: true
+  vendor: one
+  user: two
+
