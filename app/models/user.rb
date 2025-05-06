@@ -38,7 +38,7 @@ class User < ApplicationRecord
   has_many :orders,  dependent: :destroy
   
 
-    # Attachments
+  # Attachments
   has_one_attached :profile_picture
 
   # Callbacks
@@ -47,7 +47,6 @@ class User < ApplicationRecord
   # Validations
   validates :date_of_birth, :firstname, :lastname, presence: true
   validates :address, presence: true, length: { maximum: 255 }
-  # validates :profile_picture
 
 
   private

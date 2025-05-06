@@ -7,18 +7,21 @@ class UsersController < ApplicationController
   end
 
   def account_edit
-  end
-  def account_update
-    if @user.update(profile_params)
-      redirect_to account_path, notice: 'Profile updated successfully!'
-    else
-      if profile_params.values.all?(&:blank?)  
-        flash.now[:alert] = "No changes were made. Please update at least one field."
-      end
-      render :account_edit  
-    end
+
   end
   
+  def account_update
+    if @user.update(profile_params)
+      # If the user profile is updated successfully, show a success message and redirect
+      flash[:notice] = "Profile updated successfully!"
+      redirect_to account_path
+    else
+      # If the user profile update fails (due to validation errors, for example), 
+      # render the edit form again to show validation errors
+      flash.now[:alert] = "Error updating profile. Please check the fields and try again."
+      render :account_edit
+    end
+  end
   
 
   private
