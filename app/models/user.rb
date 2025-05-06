@@ -38,16 +38,18 @@ class User < ApplicationRecord
   has_many :orders,  dependent: :destroy
   
 
-    # Attachments
+  # Attachments
   has_one_attached :profile_picture
 
   # Callbacks
   after_create :create_cart
 
   # Validations
-  validates :date_of_birth, :firstname, :lastname, presence: true
-  validates :address, presence: true, length: { maximum: 255 }
-  # validates :profile_picture
+  validates :firstname, presence: true
+validates :lastname, presence: true
+validates :date_of_birth, presence: true
+validates :address, presence: true, length: { maximum: 255 }
+
 
 
   private

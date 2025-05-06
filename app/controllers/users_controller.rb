@@ -7,15 +7,16 @@ class UsersController < ApplicationController
   end
 
   def account_edit
+
   end
+  
   def account_update
     if @user.update(profile_params)
-      redirect_to account_path, notice: 'Profile updated successfully!'
+      flash[:notice] = "Profile updated successfully!"
+      redirect_to account_path
     else
-      if profile_params.values.all?(&:blank?)  
-        flash.now[:alert] = "No changes were made. Please update at least one field."
-      end
-      render :account_edit  
+      flash.now[:alert] = "Error updating profile. Please check the fields and try again."
+      render :account_edit, status: :unprocessable_entity   # ✅ add this status
     end
   end
   def destroy
@@ -31,6 +32,8 @@ class UsersController < ApplicationController
     sign_out user
     redirect_to root_path, notice: 'Your account has been deleted.'
   end
+  
+  
   
   
   
