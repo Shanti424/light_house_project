@@ -7,7 +7,7 @@
         <div class="card h-100 shadow-sm">
 
           <% if lighthouse.image_url.present? %>
-            <%= image_tag asset_path(lighthouse.image_url), class: "card-img-top", alt: lighthouse.name, width: "100%" %>
+            <%= image_tag asset_path(Lighthouse.image_url), class: "card-img-top", alt: lighthouse.name, width: "100%" %>
           <% end %>
 
           <div class="card-body">
