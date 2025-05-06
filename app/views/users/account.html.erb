@@ -1,13 +1,28 @@
 <div class="max-w-md mx-auto mt-10">
-      <h1 class="text-2xl font-bold text-gray-800 text-center mb-6">Account Page</h1>
+  <h1 class="text-2xl font-bold text-gray-800 text-center mb-6">Account Page</h1>
   <div class="bg-white shadow-md rounded-2xl p-6 text-center">
-    <%= image_tag 'profile.png', alt: 'Profile Picture', class: 'w-24 h-24 rounded-full mx-auto mb-4' %>
+   <% if current_user.profile_picture.attached? %>
+  <%= image_tag current_user.profile_picture, alt: 'Profile Picture', style: "width: 300px; height: 300px; object-fit: cover; border-radius: 50%;" %>
+<% else %>
+  <%= image_tag 'profile.png', alt: 'Default Profile Picture', class: 'w-14 h-14 rounded-full mx-auto mb-4' %>
+<% end %>
+
+
     
     <h1 class="text-lg font-bold text-gray-800 mb-2">
       <%= current_user.firstname %> <%= current_user.lastname %>
     </h1>
+    
+    <p class="text-sm text-gray-600 mb-1">
+      <strong>Email:</strong> <%= current_user.email %>
+    </p>
+    
+    <p class="text-sm text-gray-600 mb-1">
+      <strong>Date of Birth:</strong> <%= current_user.date_of_birth.present? ? current_user.date_of_birth.strftime('%B %d, %Y') : 'Not Provided' %>
+    </p>
+    
     <p class="text-sm text-gray-600 mb-4">
-      <%= current_user.email %>
+      <strong>Address:</strong> <%= current_user.address.present? ? current_user.address : 'Not Provided' %>
     </p>
     
     <div class="flex justify-center space-x-4">
