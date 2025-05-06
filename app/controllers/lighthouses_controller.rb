@@ -24,6 +24,17 @@ class LighthousesController < ApplicationController
 
   def create
     @lighthouse = current_vendor.lighthouses.build(lighthouse_params)
+
+    if params[:lighthouse][:image].present?
+      uploaded_file = params[:lighthouse][:image]
+      filename = "#{SecureRandom.hex}_#{uploaded_file.original_filename}"
+      filepath = Rails.public_path.join('uploads', filename)
+
+      File.binwrite(filepath, uploaded_file.read)
+
+      @lighthouse.image_url = filename
+    end
+
     if @lighthouse.save
       redirect_to vendor_url, notice: 'Lighthouse created successfully.'
     else
@@ -32,6 +43,19 @@ class LighthousesController < ApplicationController
   end
 
   def update
+    # Check if a new image is provided and handle it
+    if params[:lighthouse][:image].present?
+      uploaded_file = params[:lighthouse][:image]
+      filename = "#{SecureRandom.hex}_#{uploaded_file.original_filename}"
+      filepath = Rails.public_path.join('uploads', filename)
+
+      File.binwrite(filepath, uploaded_file.read)
+
+      # Update the image_url field
+      @lighthouse.image_url = filename
+    end
+
+    # Proceed with updating the lighthouse record
     if @lighthouse.update(lighthouse_params)
       redirect_to vendor_url, notice: 'Lighthouse updated successfully.'
     else
@@ -52,17 +76,8 @@ class LighthousesController < ApplicationController
 
   def lighthouse_params
     params.require(:lighthouse).permit(
-      :name,
-      :description,
-      :address,
-      :price,
-      :height,
-      :beacon_range,
-      :power_source,
-      :living_quarters,
-      :foghorn_equiptted,
-      :image_url,
-      :registered_for_hunt
+      :name, :address, :power_source, :beacon_range, :height, :price, :description,
+      :living_quarters, :foghorn_equiptted, :registered_for_hunt
     )
   end
 end
