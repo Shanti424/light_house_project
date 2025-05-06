@@ -1,14 +1,29 @@
-<h1>My Wishlist</h1>
+<h1 class="mb-5 text-center">My Wishlist</h1>
 
-<% @wishlisted.each do |lighthouse| %>
-  <div class="card mb-3">
-    <div class="card-body">
-      <h5 class="card-title"><%= lighthouse.name %></h5>
-      <p class="card-text"><%= lighthouse.description %></p>
-      <%= link_to "Details", lighthouse_detail_path(lighthouse), class: "btn btn-primary" %>
-        <%= button_to "Remove", wishlist_item_path(lighthouse), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+<div class="container">
+  <% @wishlisted.each do |lighthouse| %>
+    <div class="card mb-4 shadow-lg">
+      <div class="row g-0 align-items-center">
+        <!-- Optional Image Placeholder -->
+        <!-- <div class="col-md-4">
+          <img src="<%= lighthouse.image_url || 'https://via.placeholder.com/300x200' %>" class="img-fluid rounded-start" alt="<%= lighthouse.name %>">
+        </div> -->
 
+        <div class="col">
+          <div class="card-body">
+            <h3 class="card-title mb-3"><%= lighthouse.name %></h3>
+            <p class="card-text fs-5 text-secondary"><%= lighthouse.description %></p>
 
+            <div class="d-flex justify-content-start gap-3 mt-4">
+              <%= link_to "View Details", lighthouse_detail_path(lighthouse), class: "btn btn-primary btn-lg" %>
+              <%= button_to "🗑 Remove", wishlist_item_path(lighthouse),
+                            method: :delete,
+                            data: { confirm: "Are you sure you want to remove this item?" },
+                            class: "btn btn-danger btn-lg" %>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-<% end %>
+  <% end %>
+</div>
