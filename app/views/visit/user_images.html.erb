@@ -8,7 +8,9 @@
   <% @images.each do |visit| %>
     <div class="image-card" style="border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); padding: 10px;">
       <% if visit.image.attached? %>
-        <img src="<%= url_for(visit.image) %>" alt="Lighthouse Image" style="width: 100%; border-radius: 8px;" />
+        <img src="<%= url_for(visit.image) %>" alt="Lighthouse Image"
+     style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;" />
+
       <% else %>
         <p style="text-align: center; font-family: Arial, sans-serif; color: gray;">No image available.</p>
       <% end %>
