@@ -54,7 +54,7 @@ class Lighthouse < ApplicationRecord
   belongs_to :user, optional: true
   has_many :wishlist_items
   has_many :users_who_wishlisted, through: :wishlist_items, source: :user
-
+  #has
 
   has_many :order_items
   has_many :orders, through: :order_items
