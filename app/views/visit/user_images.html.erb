@@ -1,6 +1,6 @@
 <!-- app/views/leaderboard/user_images.html.erb -->
 
-<h1 style="text-align: center; font-family: Arial, sans-serif; margin-bottom: 20px;">Uploaded Images by <%= @user.email %></h1>
+<h1 style="text-align: center; font-family: Arial, sans-serif; margin-bottom: 20px;">Uploaded Images by <%= @user.firstname %></h1>
 
 <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;" />
 
@@ -13,8 +13,8 @@
         <p style="text-align: center; font-family: Arial, sans-serif; color: gray;">No image available.</p>
       <% end %>
       <div style="margin-top: 10px; font-family: Arial, sans-serif;">
-        <p><strong>User:</strong> <%= visit.user.email %></p>
         <p><strong>Lighthouse:</strong> <%= visit.lighthouse.name %></p>
+        <p><strong>Address:</strong> <%= visit.lighthouse.address %></p>
         <p><strong>Remarks:</strong> <%= visit.remarks.presence || "No remarks provided." %></p>
       </div>
     </div>
