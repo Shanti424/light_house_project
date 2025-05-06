@@ -46,11 +46,11 @@
         </div>
       <% else %>
         <div class="mt-4">
-          <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
+          <%= link_to "Schedule a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
         </div>
       <% end %>
-      <div class="mt-4">
 
+      <div class="mt-4">
         <% unless current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
            <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
         <% end %>
