@@ -12,16 +12,16 @@ class UsersController < ApplicationController
   
   def account_update
     if @user.update(profile_params)
-      # If the user profile is updated successfully, show a success message and redirect
       flash[:notice] = "Profile updated successfully!"
       redirect_to account_path
     else
-      # If the user profile update fails (due to validation errors, for example), 
-      # render the edit form again to show validation errors
       flash.now[:alert] = "Error updating profile. Please check the fields and try again."
-      render :account_edit
+      render :account_edit, status: :unprocessable_entity   # ✅ add this status
     end
   end
+  
+  
+  
   
 
   private

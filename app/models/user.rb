@@ -45,8 +45,11 @@ class User < ApplicationRecord
   after_create :create_cart
 
   # Validations
-  validates :date_of_birth, :firstname, :lastname, presence: true
-  validates :address, presence: true, length: { maximum: 255 }
+  validates :firstname, presence: true
+validates :lastname, presence: true
+validates :date_of_birth, presence: true
+validates :address, presence: true, length: { maximum: 255 }
+
 
 
   private
