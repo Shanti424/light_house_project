@@ -5,6 +5,8 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  address                :string
+#  date_of_birth          :date
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  firstname              :string
@@ -34,7 +36,20 @@ class User < ApplicationRecord
   has_one :cart, dependent: :destroy
   after_create :create_cart
   has_many :orders,  dependent: :destroy
-       
+  
+
+    # Attachments
+  has_one_attached :profile_picture
+
+  # Callbacks
+  after_create :create_cart
+
+  # Validations
+  validates :date_of_birth, :firstname, :lastname, presence: true
+  validates :address, presence: true, length: { maximum: 255 }
+  # validates :profile_picture
+
+
   private
 
   def create_cart
