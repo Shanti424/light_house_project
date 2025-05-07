@@ -49,19 +49,20 @@
 #
 class Lighthouse < ApplicationRecord
   belongs_to :vendor
-  has_many :order_items
+  has_many :order_items, dependent: :destroy
 
   belongs_to :user, optional: true
-  has_many :wishlist_items
+  has_many :wishlist_items,dependent: :destroy
   has_many :users_who_wishlisted, through: :wishlist_items, source: :user
   # has
 
-  has_many :orders, through: :order_items
+  has_many :orders, through: :order_items,dependent: :destroy
 
   has_many :visits, dependent: :destroy
+  has_many :cart_items, dependent: :destroy
 
-  has_many :reviews
-  has_many :plan_visits
+  has_many :reviews, dependent: :destroy
+  has_many :plan_visits,dependent: :destroy
   # has_one_attached :image
 
   validates :name, :price, :power_source, :beacon_range, presence: true
