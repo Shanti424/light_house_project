@@ -22,7 +22,7 @@ user1 = User.create!(
   lastname:'tamang',
   date_of_birth: Date.new(1990, 1, 1),
   address: "Memphis, USA"
-
+  #user1
   )
 
 user2 = User.create!(
