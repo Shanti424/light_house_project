@@ -4,9 +4,15 @@ Rails.application.routes.draw do
   get 'users/account'
   get 'reviews/new'
   get 'reviews/create'
-  devise_for :vendors
+  devise_for :users, controllers: {
+  sessions: 'users/sessions'
+}
 
-  devise_for :users
+devise_for :vendors, controllers: {
+  sessions: 'vendors/sessions'
+}
+
+
 
   # Health check
   get 'up' => 'rails/health#show', as: :rails_health_check
