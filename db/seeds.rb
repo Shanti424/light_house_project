@@ -20,7 +20,7 @@ user1 = User.create!(
   password: 'password',
   firstname: 'shanti',
   lastname:'tamang',
-  date_of_birth: Date.new(3000, 1, 1),
+  date_of_birth: Date.new(1990, 1, 1),
   address: "Memphis, USA"
 
   )
@@ -30,7 +30,7 @@ user2 = User.create!(
   password: 'password',
   firstname: 'alice',
   lastname:'bob',
-  date_of_birth: Date.new(3001, 1, 1),
+  date_of_birth: Date.new(1967, 1, 1),
   address: "Memphis, USA"
 )
 
