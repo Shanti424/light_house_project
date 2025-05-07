@@ -1,0 +1,13 @@
+one:
+  email: vendor1@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Vendor, 'password123') %>
+  remember_created_at: <%= Time.current %>
+  reset_password_sent_at: <%= Time.current %>
+  reset_password_token: <%= Devise.friendly_token %>
+
+two:
+  email: vendor2@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Vendor, 'password456') %>
+  remember_created_at: <%= Time.current %>
+  reset_password_sent_at: <%= Time.current %>
+  reset_password_token: <%= Devise.friendly_token %>

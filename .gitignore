@@ -35,3 +35,5 @@
 /config/master.key
 !/tmp/capybara/*
 !/tmp/capybara/.keep
+coverage
+coverage

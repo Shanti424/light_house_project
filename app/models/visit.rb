@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: visits
@@ -31,5 +33,6 @@ class Visit < ApplicationRecord
   validates :remarks, presence: true
   validates :image, presence: true 
   validates :visit_count, :image_count, numericality: { greater_than_or_equal_to: 0 }
+
 end
 

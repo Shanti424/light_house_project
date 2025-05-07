@@ -38,7 +38,7 @@ class LighthousesController < ApplicationController
     if @lighthouse.save
       redirect_to vendor_url, notice: 'Lighthouse created successfully.'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -59,7 +59,7 @@ class LighthousesController < ApplicationController
     if @lighthouse.update(lighthouse_params)
       redirect_to vendor_url, notice: 'Lighthouse updated successfully.'
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -71,7 +71,10 @@ class LighthousesController < ApplicationController
   private
 
   def set_lighthouse
-    @lighthouse = current_vendor.lighthouses.find(params[:id])
+    @lighthouse = current_vendor.lighthouses.find_by(id: params[:id])
+    return if @lighthouse
+
+    redirect_to vendor_url, alert: 'You do not have permission to access this lighthouse.'
   end
 
   def lighthouse_params
