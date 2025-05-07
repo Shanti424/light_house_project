@@ -21,12 +21,15 @@ class HuntControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_not_nil assigns(:lighthouses)
   end
-
   test 'should register lighthouse' do
     @user = users(:one)
     sign_in @user
 
-    lighthouse = @user.lighthouses.where(registered_for_hunt: false).first
+    lighthouse = lighthouses(:one) # Or create one dynamically
+    order = Order.create!(user: @user)
+    OrderItem.create!(order: order, lighthouse: lighthouse)
+
+    lighthouse.update!(registered_for_hunt: false)
     assert_not lighthouse.registered_for_hunt
 
     post register_url, params: { lighthouse_id: lighthouse.id }
@@ -34,6 +37,23 @@ class HuntControllerTest < ActionDispatch::IntegrationTest
 
     lighthouse.reload
     assert lighthouse.registered_for_hunt
+  end
+  test 'should not register lighthouse if not purchased' do
+    @user = users(:one)
+    sign_in @user
+
+    # Get a lighthouse not purchased by the user
+    lighthouse2 = lighthouses(:beta)
+
+    # Ensure there's no purchase for this lighthouse by this user
+    assert_not lighthouse2.order_items.joins(:order).where(orders: { user_id: @user.id }).exists?
+
+    post register_url, params: { lighthouse_id: lighthouse2.id }
+    assert_redirected_to register_path
+    assert_equal "You can only register lighthouses you've purchased.", flash[:alert]
+
+    lighthouse2.reload
+    assert_not lighthouse2.registered_for_hunt
   end
 
   test 'should view registered lighthouses' do

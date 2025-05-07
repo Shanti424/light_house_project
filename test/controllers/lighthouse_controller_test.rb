@@ -87,11 +87,11 @@ class LighthouseControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  # test 'should search lighthouses' do
-  #   get lighthouse_search_path, params: { query: 'Beacon' } # Adjust query if needed
-  #   assert_response :success
-  #   assert_template :index
-  # end
+  test 'should search lighthouses' do
+    get lighthouse_search_path, params: { query: 'Beacon' } # Adjust query if needed
+    assert_response :success
+    assert_template :index
+  end
 
   test 'should show detail view' do
     get lighthouse_detail_path(@lighthouse)
@@ -101,5 +101,72 @@ class LighthouseControllerTest < ActionDispatch::IntegrationTest
   test 'should get plan visit form' do
     get plan_visit_path(@lighthouse)
     assert_response :success
+  end
+
+  test 'should get index without filters' do
+    get home_url
+    assert_response :success
+    assert_not_nil assigns(:lighthouses)
+  end
+
+  test 'should filter by power source' do
+    get home_url, params: { power_source: 'electric' }
+    assert_response :success
+    assert(assigns(:lighthouses).all? { |l| l.power_source == 'electric' })
+  end
+
+  test 'should sort by price ascending' do
+    get home_url, params: { sort: 'price_asc' }
+    assert_response :success
+    prices = assigns(:lighthouses).map(&:price)
+    assert_equal prices.sort, prices
+  end
+
+  test 'should sort by price descending' do
+    get home_url, params: { sort: 'price_desc' }
+    assert_response :success
+    prices = assigns(:lighthouses).map(&:price)
+    assert_equal prices.sort.reverse, prices
+  end
+
+  test 'should sort by name ascending' do
+    get home_url, params: { sort: 'name_asc' }
+    assert_response :success
+    names = assigns(:lighthouses).map(&:name)
+    assert_equal names.sort, names
+  end
+
+  test 'should sort by name descending' do
+    get home_url, params: { sort: 'name_desc' }
+    assert_response :success
+    names = assigns(:lighthouses).map(&:name)
+    assert_equal names.sort.reverse, names
+  end
+  test 'should redirect if search query is blank' do
+    sign_in users(:one)
+    get lighthouse_search_url, params: { query: '' }
+
+    assert_redirected_to home_path
+    assert_equal 'Search field cannot be blank.', flash[:alert]
+  end
+  test 'should return results matching query' do
+    sign_in users(:one)
+    get lighthouse_search_url, params: { query: 'Alpha' }
+
+    assert_response :success
+    assert(assigns(:lighthouses).any? { |l| l.name.include?('Alpha') })
+  end
+  test 'should use default sort when sort param is invalid or missing' do
+    get home_url, params: { sort: 'invalid_value' }
+    assert_response :success
+
+    # Optional: assert default behavior, depending on what your controller does
+    # Example: assert that the default ordering is by created_at or id
+    # assert_equal Lighthouse.order(created_at: :desc).pluck(:id), assigns(:lighthouses).pluck(:id)
+  end
+  test 'should show lighthouse' do
+    get lighthouse_detail_path(@lighthouse)
+    assert_response :success
+    assert_equal @lighthouse, assigns(:lighthouse)
   end
 end

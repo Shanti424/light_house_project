@@ -23,10 +23,10 @@ beta:
   description: "Electric lighthouse, suitable for modern navigation."
   living_quarters: false
   foghorn_equiptted: false
-  registered_for_hunt: true
+  registered_for_hunt: false
   sold: false
   vendor: two
-  user: one
+  user: two
 
 one:
   name: "Lighthouse One"
