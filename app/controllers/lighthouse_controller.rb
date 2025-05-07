@@ -28,8 +28,13 @@ class LighthouseController < ApplicationController
 
   def search
     query = params[:query]
+  
+    if query.blank?
+      flash[:alert] = "Search field cannot be blank."
+      redirect_to home_path and return
+    end
+  
     @lighthouses = Lighthouse.where(sold: false).where('name ILIKE ?', "%#{query}%")
-    @purchased_lighthouse_ids = current_user.orders.joins(:order_items).pluck('order_items.lighthouse_id').uniq
     render :index
   end
   

@@ -47,7 +47,12 @@ class User < ApplicationRecord
   # Validations
   validates :firstname, presence: true
 validates :lastname, presence: true
-validates :date_of_birth, presence: true
+validates :date_of_birth, presence: true,
+  inclusion: {
+    in: Date.new(1940)..Date.new(2024),
+    message: "must be between 1940 and 2024"
+  }
+
 validates :address, presence: true, length: { maximum: 255 }
 
 
