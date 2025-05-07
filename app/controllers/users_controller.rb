@@ -16,7 +16,7 @@ class UsersController < ApplicationController
       redirect_to account_path
     else
       flash.now[:alert] = "Error updating profile. Please check the fields and try again."
-      render :account_edit, status: :unprocessable_entity   # ✅ add this status
+      render :account_edit, status: :unprocessable_entity
     end
   end
   def destroy
