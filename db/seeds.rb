@@ -19,14 +19,23 @@ user1 = User.create!(
   email:     'shanti@email.com',
   password:  'password',
   firstname: 'shanti',
-  lastname:  'tamang'
-)
+
+  lastname:'tamang',
+  date_of_birth: Date.new(3000, 1, 1),
+  address: "Memphis, USA"
+
+  )
+
 
 user2 = User.create!(
   email:     'alice@email.com',
   password:  'password',
   firstname: 'alice',
-  lastname:  'bob'
+
+  lastname:'bob',
+  date_of_birth: Date.new(3001, 1, 1),
+  address: "Memphis, USA"
+
 )
 
 # Create Lighthouses and associate them with users

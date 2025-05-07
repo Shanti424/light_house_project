@@ -5,11 +5,10 @@ class LighthouseController < ApplicationController
 
   def index
     @lighthouses = Lighthouse.where(sold: false)
-
-    # Filtering by power source
+    @purchased_lighthouse_ids = current_user.orders.joins(:order_items).pluck('order_items.lighthouse_id').uniq
+  
     @lighthouses = @lighthouses.where(power_source: params[:power_source]) if params[:power_source].present?
-
-    # Sorting
+  
     if params[:sort].present?
       case params[:sort]
       when 'price_asc'
@@ -22,15 +21,25 @@ class LighthouseController < ApplicationController
         @lighthouses = @lighthouses.order(name: :desc)
       end
     end
-
+  
     render :index
   end
+  
 
   def search
     query = params[:query]
-    @lighthouses = Lighthouse.where('name ILIKE ?', "%#{query}%")
+  
+    if query.blank?
+      flash[:alert] = "Search field cannot be blank."
+      redirect_to home_path and return
+    end
+  
+    @lighthouses = Lighthouse.where(sold: false).where('name ILIKE ?', "%#{query}%")
     render :index
   end
+  
+  
+  
 
   def show
     @lighthouse = Lighthouse.find(params[:id])
@@ -38,10 +47,14 @@ class LighthouseController < ApplicationController
 
   def detail
     @lighthouse = Lighthouse.find(params[:id])
-
     @user_visit = @lighthouse.plan_visits.find_by(user: current_user)
+  
+    # Check if this lighthouse is purchased by the user
+    @purchased = current_user.orders.joins(:order_items).where(order_items: { lighthouse_id: @lighthouse.id }).exists?
+  
     render :detail
   end
+  
 
   # Action to show the 'Plan a Visit' form
   def plan_visit

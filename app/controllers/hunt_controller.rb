@@ -17,10 +17,18 @@ class HuntController < ApplicationController
 
   #post request
   def register
-    lighthouse = current_user.lighthouses.find(params[:lighthouse_id])
-    lighthouse.update(registered_for_hunt: true)
-    redirect_to register_path, notice: "#{lighthouse.name} registered for scavenger hunt."
+    lighthouse = Lighthouse.find(params[:lighthouse_id])
+  
+    if lighthouse.order_items.joins(:order).where(orders: { user_id: current_user.id }).exists?
+      lighthouse.update(registered_for_hunt: true)
+      redirect_to register_path, notice: "#{lighthouse.name} registered for scavenger hunt."
+      return
+    else
+      redirect_to register_path, alert: "You can only register lighthouses you've purchased."
+      return
+    end
   end
+  
 
   #view_registered light houses
   def view_registered
@@ -28,4 +36,3 @@ class HuntController < ApplicationController
   end
 
 end
-

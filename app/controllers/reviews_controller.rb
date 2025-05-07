@@ -13,7 +13,7 @@ class ReviewsController < ApplicationController
     @review.user = current_user
 
     if @review.save
-      redirect_to home_path(@lighthouse), notice: 'Review submitted!'
+      redirect_to orders_path(@lighthouse), notice: 'Review submitted!'
     else
       render :new, status: :unprocessable_entity
     end

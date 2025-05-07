@@ -31,9 +31,20 @@
     <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
     <p><%= review.content %></p>
       <% if review.user == current_user %>
-      
+      #review
     <% end %>
   </div>
+  <% end %>
+<div class="mt-4">
+  <% purchased = current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
+
+  <% unless purchased %>
+    <div class="d-flex flex-wrap gap-2">
+      <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+      <%= button_to "Add to Wishlist", wishlist_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-outline-dark" %>
+
+      <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-success" %>
+    </div>
   <% end %>
 
       <% if @user_visit %>
@@ -46,15 +57,15 @@
         </div>
       <% else %>
         <div class="mt-4">
-          <%= link_to "Plan a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
+          <%= link_to "Schedule a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
         </div>
       <% end %>
-      <div class="mt-4">
 
+      <div class="mt-4">
         <% unless current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
            <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
         <% end %>
-        <%= button_to "Back to All Lighthouses", root_path, class: "btn btn-outline-secondary " %>
+        <%= link_to "← Back to All Lighthouses", home_path, class: "btn btn-secondary mt-3" %>
       </div>
     </div>
   </div>

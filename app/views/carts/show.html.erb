@@ -8,10 +8,10 @@
           <strong><%= item.lighthouse.name %></strong>  
           – Quantity: <%= item.quantity %>
         </div>
-        <div class="btn-group">
-           <%= link_to "Details", lighthouse_detail_path(item.lighthouse.id), class: "btn btn-outline-primary" %>
-          <%= button_to "Remove", cart_item_path(item), method: :delete, class: "btn btn-sm btn-danger" %>
-        </div>
+         <div class="d-flex gap-2">
+          <%= link_to "Details", lighthouse_detail_path(item.lighthouse.id), class: "btn btn-outline-primary btn-sm" %>
+          <%= button_to "Remove", cart_item_path(item), method: :delete, class: "btn btn-danger btn-sm" %>
+         </div>
       </li>
     <% end %>
   </ul>

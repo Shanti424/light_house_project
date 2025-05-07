@@ -21,6 +21,36 @@ class CartsController < ApplicationController
       return
     end
   
+    # Simulate reading payment fields (assuming they’re passed in the params)
+    card_number = params[:card_number].to_s.gsub(/\s+/, "")
+    expiration_date = params[:expiration_date].to_s
+    cvv = params[:cvv].to_s
+  
+    # Basic validations
+    unless card_number.match?(/\A\d{16}\z/)
+      redirect_to cart_path, alert: "Invalid card number format."
+      return
+    end
+  
+    unless expiration_date.match?(/\A(0[1-9]|1[0-2])\/\d{2}\z/)
+      redirect_to cart_path, alert: "Invalid expiration date format."
+      return
+    end
+  
+    month, year_suffix = expiration_date.split("/").map(&:to_i)
+    year = 2000 + year_suffix
+    expiration = Date.new(year, month, 1).end_of_month
+    if expiration < Date.today
+      redirect_to cart_path, alert: "Card has expired."
+      return
+    end
+  
+    unless cvv.match?(/\A\d{3}\z/)
+      redirect_to cart_path, alert: "Invalid CVV."
+      return
+    end
+  
+    # Process Order
     total_price = @cart_items.sum { |item| item.lighthouse.price * item.quantity }
   
     @order = current_user.orders.create!(total_price: total_price)
@@ -31,7 +61,6 @@ class CartsController < ApplicationController
         quantity: item.quantity
       )
       item.lighthouse.update!(sold: true)
-
     end
   
     @cart.cart_items.destroy_all
