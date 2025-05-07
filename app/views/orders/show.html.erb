@@ -1,25 +1,49 @@
-<h1>Order Confirmation</h1>
-
-<p>Thank you for your purchase!</p>
-<p><strong>Total Price:</strong> $<%= @order.total_price %></p>
-
-<ul class="list-group">
-  <% @order.order_items.includes(:lighthouse).each do |item| %>
-    <li class="list-group-item">
-      <%= item.lighthouse.name %> – Quantity: <%= item.quantity %>
-    </li>
-    <%= link_to "Add Review", new_lighthouse_review_path(item.lighthouse), class: "btn btn-sm btn-primary" %>
+<div class="container mt-5">
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h1 class="card-title text-center mb-4">Order Confirmation</h1>
+      <p class="text-center">Thank you for your purchase!</p>
+      <p class="text-center"><strong>Total Price:</strong> $<%= @order.total_price %></p>
     </div>
-    <h3>Reviews</h3>
-<% item.lighthouse.reviews.each do |review| %>
-  <div class="border p-2 mb-2">
-    <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
-    <p><%= review.content %></p>
-      <% if review.user == current_user %>
-      <%= button_to "Delete", lighthouse_review_path(item.lighthouse, review), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
-    <% end %>
   </div>
 
-  <% end %>
-  <% end %>
-</ul>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <ul class="list-group">
+        <% @order.order_items.includes(:lighthouse).each do |item| %>
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong><%= item.lighthouse.name %></strong> – Quantity: <%= item.quantity %>
+            </div>
+
+            <div class="mt-2 text-end">
+              <%= link_to "Add Review", new_lighthouse_review_path(item.lighthouse), class: "btn btn-sm btn-outline-primary" %>
+            </div>
+
+            <h3 class="mt-4 mb-3">Reviews</h3>
+            <% if item.lighthouse.reviews.any? %>
+              <% item.lighthouse.reviews.each do |review| %>
+                <div class="border rounded p-3 mb-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <strong><%= review.user.email %></strong> rated it <%= review.rating %>/5
+                      <p class="mb-1"><%= review.content %></p>
+                    </div>
+                    <% if review.user == current_user %>
+                      <%= button_to "Delete", lighthouse_review_path(item.lighthouse, review),
+                          method: :delete,
+                          data: { confirm: "Are you sure?" },
+                          class: "btn btn-sm btn-danger" %>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            <% else %>
+              <p class="text-muted">No reviews yet.</p>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>
