@@ -20,7 +20,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
     assert_difference('Review.count', 1) do
       post lighthouse_reviews_url(@lighthouse), params: { review: { content: 'Great lighthouse!', rating: 5 } }
     end
-    assert_redirected_to home_path(@lighthouse)
+    assert_redirected_to orders_path(@lighthouse)
     follow_redirect!
     assert_match 'Review submitted!', response.body
   end

@@ -16,11 +16,13 @@ class VisitControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_not_nil assigns(:visit)
   end
-
   test 'should create visit' do
-    assert_difference('Visit.count') do
-      post create_visit_url(@lighthouse), params: { visit: { remarks: 'Great lighthouse!' } }
+    image = fixture_file_upload('app/assets/images/hunt.png', 'image/jpeg')
+
+    assert_difference('Visit.count', 1) do
+      post create_visit_url(@lighthouse), params: { visit: { remarks: 'Great lighthouse!', image: image } }
     end
+
     assert_redirected_to view_registered_url
     assert_equal 'Visit declared successfully!', flash[:notice]
   end
@@ -31,7 +33,7 @@ class VisitControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to view_registered_path(@lighthouse.id)
-    assert_equal 'Error declaring visit', flash[:alert]
+    assert_equal 'Error declaring visit: Must provide remark and image', flash[:alert]
   end
 
   test 'should get leaderboard' do
