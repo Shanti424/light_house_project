@@ -14,7 +14,7 @@ vendor = Vendor.create!(
   password_confirmation: 'password123'
 )
 
-# Create Users
+# Create Users from seed
 user1 = User.create!(
   email:    'shanti@email.com',
   password: 'password',
