@@ -1,11 +1,17 @@
 <div class="container my-5">
   <div class="row">
     <div class="col-md-6">   
-        <% if @lighthouse.image_url.present? %>
-            <%= image_tag asset_path(@lighthouse.image_url), class: "card-img-top", alt: @lighthouse.name, width: "100%" %>
-             <% else %>
-        <p>No image available</p>
-        <% end %>
+            <% if @lighthouse.image_url.present? %>
+              <%= image_tag("/uploads/#{@lighthouse.image_url}",
+                            class: "card-img-top",
+                            alt: @lighthouse.name,
+                            width: "100%") %>
+            <% else %>
+              <%= image_tag("placeholder.jpg",
+                            class: "card-img-top",
+                            alt: "No image available",
+                            width: "100%") %>
+            <% end %>
     </div>
 
     <div class="col-md-6">
@@ -47,25 +53,26 @@
     </div>
   <% end %>
 
-  <% if purchased && @user_visit %>
-    <div class="alert alert-info mt-4">
-      <strong>You have scheduled a visit on:</strong> <%= @user_visit.visit_date.strftime('%B %d, %Y') %>
-      <div class="mt-2">
-        <%= button_to 'Cancel Visit', cancel_visit_path(@lighthouse),
-                      method: :delete,
-                      data: { confirm: 'Are you sure you want to cancel your visit?' },
-                      class: 'btn btn-danger' %>
+      <% if @user_visit %>
+        <div class="alert alert-info mt-4">
+          <strong>You have scheduled a visit on:</strong> <%= @user_visit.visit_date.strftime('%B %d, %Y') %>
+            <%= button_to 'Cancel Visit', cancel_visit_path(@lighthouse),
+        method: :delete,
+        data: { confirm: 'Are you sure you want to cancel your visit?' },
+        class: 'btn btn-danger' %>
+        </div>
+      <% else %>
+        <div class="mt-4">
+          <%= link_to "Schedule a Visit", plan_visit_path(@lighthouse), class: "btn btn-primary" %>
+        </div>
+      <% end %>
+
+      <div class="mt-4">
+        <% unless current_user.orders.joins(:order_items).exists?(order_items: { lighthouse_id: @lighthouse.id }) %>
+           <%= button_to "Add to Cart", cart_items_path(lighthouse_id: @lighthouse.id), method: :post, class: "btn btn-primary" %>
+        <% end %>
+        <%= link_to "← Back to All Lighthouses", home_path, class: "btn btn-secondary mt-3" %>
       </div>
-    </div>
-  <% end %>
-
-  <div class="mt-4">
-    <%= link_to "← Back to All Lighthouses", home_path, class: "btn btn-secondary" %>
-  </div>
-</div>
-
-
-
     </div>
   </div>
 </div>
