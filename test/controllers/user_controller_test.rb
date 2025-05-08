@@ -60,4 +60,16 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     assert_match 'Your account has been deleted.', flash[:notice]
   end
+
+  test 'should delete user account when user has no cart' do
+    # Make sure the user has no cart
+    @user.cart&.destroy
+  
+    assert_difference('User.count', -1) do
+      delete account_delete_path
+    end
+  
+    assert_redirected_to root_path
+    assert_match 'Your account has been deleted.', flash[:notice]
+  end
 end
