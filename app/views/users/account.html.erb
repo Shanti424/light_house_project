@@ -22,7 +22,11 @@
   <!-- Buttons -->
   <div style="display: flex; justify-content: space-between; gap: 10px;">
     <a href="/account/edit" style="flex: 1; padding: 10px; background-color: #007bff; color: white; text-decoration: none; text-align: center; border-radius: 5px;">Edit</a>
-    <button onclick="confirm('Are you sure you want to delete your account?')" style="flex: 1; padding: 10px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">Delete</button>
+    <%= button_to "Delete Account", account_delete_path, 
+              method: :delete, 
+              data: { confirm: 'Are you sure you want to delete your account?' },
+              style: "flex: 1; padding: 10px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;" %>
+
 
   </div>
 </div>
