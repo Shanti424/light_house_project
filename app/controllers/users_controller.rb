@@ -21,17 +21,19 @@ class UsersController < ApplicationController
   end
   def destroy
     user = current_user
-  
-    # Optional: delete associated objects explicitly if needed
-    user.cart.destroy if user.cart
+    
+    # Manually destroy associated records
+    user.visits.destroy_all # This is the fix
+    user.cart&.destroy
     user.wishlist_items.destroy_all
     user.orders.destroy_all
-    user.lighthouses.destroy_all # Make sure lighthouse doesn't have hard foreign key in orders!
+    user.lighthouses.destroy_all
   
     user.destroy
     sign_out user
     redirect_to root_path, notice: 'Your account has been deleted.'
   end
+  
   
   
   
