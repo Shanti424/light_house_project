@@ -1,52 +1,6 @@
 {
   "RSpec": {
     "coverage": {
-      "/Users/sunny/workspace/team_slate/app/models/vendor.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          1,
-          null,
-          1,
-          null,
-          1,
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/models/application_record.rb": {
-        "lines": [
-          null,
-          null,
-          1,
-          1,
-          null
-        ],
-        "branches": {}
-      },
       "/Users/sunny/workspace/team_slate/app/models/user.rb": {
         "lines": [
           null,
@@ -111,13 +65,59 @@
           1,
           null,
           1,
-          0,
+          1,
           null,
           null,
           null,
           null,
           1,
           null,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/models/application_record.rb": {
+        "lines": [
+          null,
+          null,
+          1,
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/models/vendor.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          1,
+          null,
+          1,
+          1,
           null
         ],
         "branches": {}
@@ -185,11 +185,284 @@
           1,
           null,
           1,
+          1,
           null,
           1,
           1,
           null,
           null,
+          1,
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/models/visit.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/controllers/visit_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          1,
+          2,
+          2,
+          2,
+          null,
+          null,
+          2,
+          2,
+          null,
+          null,
+          2,
+          1,
+          null,
+          null,
+          2,
+          1,
+          null,
+          null,
+          2,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          null,
+          1,
+          3,
+          null,
+          null,
+          1,
+          2,
+          null,
+          null
+        ],
+        "branches": {
+          "[:if, 0, 21, 4, 23, 7]": {
+            "[:then, 1, 22, 6, 22, 22]": 1,
+            "[:else, 2, 21, 4, 23, 7]": 1
+          },
+          "[:if, 3, 25, 4, 27, 7]": {
+            "[:then, 4, 26, 6, 26, 22]": 1,
+            "[:else, 5, 25, 4, 27, 7]": 1
+          },
+          "[:if, 6, 29, 4, 37, 7]": {
+            "[:then, 7, 31, 6, 33, 38]": 1,
+            "[:else, 8, 35, 6, 36, 54]": 1
+          }
+        }
+      },
+      "/Users/sunny/workspace/team_slate/app/controllers/application_controller.rb": {
+        "lines": [
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/application_helper.rb": {
+        "lines": [
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          3,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        "branches": {
+          "[:if, 0, 17, 4, 21, 7]": {
+            "[:then, 1, 18, 6, 18, 14]": 0,
+            "[:else, 2, 20, 6, 20, 8]": 0
+          }
+        }
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/cart_items_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/carts_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/hunt_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/lighthouse_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/lighthouses_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/orders_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/reviews_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/users_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/visit_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/helpers/wishlist_items_helper.rb": {
+        "lines": [
+          1,
+          null
+        ],
+        "branches": {}
+      },
+      "/Users/sunny/workspace/team_slate/app/models/cart.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
           1,
           1,
           null
@@ -287,126 +560,6 @@
           }
         }
       },
-      "/Users/sunny/workspace/team_slate/app/controllers/application_controller.rb": {
-        "lines": [
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/application_helper.rb": {
-        "lines": [
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          2,
-          null,
-          null,
-          1,
-          0,
-          0,
-          null,
-          0,
-          null,
-          null,
-          null
-        ],
-        "branches": {
-          "[:if, 0, 17, 4, 21, 7]": {
-            "[:then, 1, 18, 6, 18, 14]": 0,
-            "[:else, 2, 20, 6, 20, 8]": 0
-          }
-        }
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/cart_items_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/carts_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/hunt_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/lighthouse_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/lighthouses_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/orders_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/reviews_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/users_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/visit_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/helpers/wishlist_items_helper.rb": {
-        "lines": [
-          1,
-          null
-        ],
-        "branches": {}
-      },
       "/Users/sunny/workspace/team_slate/app/controllers/orders_controller.rb": {
         "lines": [
           1,
@@ -451,7 +604,7 @@
         ],
         "branches": {}
       },
-      "/Users/sunny/workspace/team_slate/app/models/cart.rb": {
+      "/Users/sunny/workspace/team_slate/app/models/wishlist_item.rb": {
         "lines": [
           null,
           null,
@@ -470,7 +623,9 @@
           null,
           null,
           null,
-          1,
+          null,
+          null,
+          null,
           1,
           1,
           1,
@@ -478,51 +633,162 @@
         ],
         "branches": {}
       },
-      "/Users/sunny/workspace/team_slate/app/controllers/hunt_controller.rb": {
+      "/Users/sunny/workspace/team_slate/app/controllers/wishlist_items_controller.rb": {
         "lines": [
           1,
           1,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
           null,
           1,
           2,
+          2,
+          2,
           null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          2,
           2,
           1,
           1,
           null,
-          null,
           1,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
           null,
           null,
           null
         ],
         "branches": {
-          "[:if, 0, 22, 4, 29, 7]": {
-            "[:then, 1, 23, 6, 25, 12]": 1,
-            "[:else, 2, 27, 6, 28, 12]": 1
+          "[:unless, 0, 6, 6, 6, 119]": {
+            "[:else, 1, 6, 6, 6, 119]": 1,
+            "[:then, 2, 6, 6, 6, 55]": 1
+          },
+          "[:if, 3, 15, 8, 20, 11]": {
+            "[:then, 4, 16, 10, 17, 69]": 1,
+            "[:else, 5, 19, 10, 19, 73]": 1
+          }
+        }
+      },
+      "/Users/sunny/workspace/team_slate/app/controllers/lighthouse_controller.rb": {
+        "lines": [
+          null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          9,
+          9,
+          null,
+          9,
+          null,
+          9,
+          5,
+          null,
+          1,
+          null,
+          1,
+          null,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          9,
+          null,
+          null,
+          1,
+          3,
+          null,
+          3,
+          1,
+          1,
+          null,
+          null,
+          2,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          2,
+          2,
+          null,
+          null,
+          2,
+          null,
+          2,
+          null,
+          null,
+          null,
+          1,
+          2,
+          null,
+          null,
+          null,
+          1,
+          2,
+          2,
+          null,
+          null,
+          2,
+          null,
+          2,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          1,
+          2,
+          2,
+          null,
+          2,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          2,
+          null,
+          null
+        ],
+        "branches": {
+          "[:if, 0, 10, 4, 10, 108]": {
+            "[:then, 1, 10, 4, 10, 74]": 1,
+            "[:else, 2, 10, 4, 10, 108]": 8
+          },
+          "[:if, 3, 12, 4, 23, 7]": {
+            "[:then, 4, 13, 6, 22, 9]": 5,
+            "[:else, 5, 12, 4, 23, 7]": 4
+          },
+          "[:case, 6, 13, 6, 22, 9]": {
+            "[:when, 7, 15, 8, 15, 54]": 1,
+            "[:when, 8, 17, 8, 17, 55]": 1,
+            "[:when, 9, 19, 8, 19, 53]": 1,
+            "[:when, 10, 21, 8, 21, 54]": 1,
+            "[:else, 11, 13, 6, 22, 9]": 1
+          },
+          "[:if, 12, 31, 4, 34, 7]": {
+            "[:then, 13, 32, 6, 33, 38]": 1,
+            "[:else, 14, 31, 4, 34, 7]": 2
+          },
+          "[:if, 15, 67, 4, 72, 7]": {
+            "[:then, 16, 68, 6, 68, 100]": 1,
+            "[:else, 17, 70, 6, 71, 24]": 1
+          },
+          "[:if, 18, 79, 4, 84, 7]": {
+            "[:then, 19, 80, 6, 81, 53]": 1,
+            "[:else, 20, 83, 6, 83, 49]": 1
           }
         }
       },
@@ -556,7 +822,7 @@
         ],
         "branches": {}
       },
-      "/Users/sunny/workspace/team_slate/app/models/cart_item.rb": {
+      "/Users/sunny/workspace/team_slate/app/models/plan_visit.rb": {
         "lines": [
           null,
           null,
@@ -579,9 +845,12 @@
           null,
           null,
           null,
+          null,
+          null,
           1,
           1,
           1,
+          null,
           1,
           null
         ],
@@ -685,153 +954,61 @@
           }
         }
       },
-      "/Users/sunny/workspace/team_slate/app/controllers/cart_items_controller.rb": {
+      "/Users/sunny/workspace/team_slate/app/models/cart_item.rb": {
         "lines": [
-          1,
-          1,
-          null,
-          1,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
           null,
           null,
-          1,
-          1,
-          1,
-          1,
           null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
           null
         ],
         "branches": {}
       },
-      "/Users/sunny/workspace/team_slate/app/controllers/visit_controller.rb": {
+      "/Users/sunny/workspace/team_slate/app/controllers/users/sessions_controller.rb": {
         "lines": [
           1,
           1,
-          1,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          1,
-          2,
-          2,
-          2,
-          null,
-          null,
-          2,
-          2,
-          null,
-          null,
-          2,
-          1,
-          null,
-          null,
-          2,
-          1,
-          null,
-          null,
-          2,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null,
           null,
           1,
           null,
           1,
-          3,
-          null,
           null,
           1,
-          2,
+          null,
           null,
           null
         ],
         "branches": {
-          "[:if, 0, 21, 4, 23, 7]": {
-            "[:then, 1, 22, 6, 22, 22]": 1,
-            "[:else, 2, 21, 4, 23, 7]": 1
+          "[:if, 0, 4, 4, 4, 42]": {
+            "[:then, 1, 4, 4, 4, 21]": 1,
+            "[:else, 2, 4, 4, 4, 42]": 0
           },
-          "[:if, 3, 25, 4, 27, 7]": {
-            "[:then, 4, 26, 6, 26, 22]": 1,
-            "[:else, 5, 25, 4, 27, 7]": 1
-          },
-          "[:if, 6, 29, 4, 37, 7]": {
-            "[:then, 7, 31, 6, 33, 38]": 1,
-            "[:else, 8, 35, 6, 36, 54]": 1
+          "[:if, 3, 8, 6, 8, 61]": {
+            "[:then, 4, 8, 6, 8, 38]": 1,
+            "[:else, 5, 8, 6, 8, 61]": 0
           }
         }
-      },
-      "/Users/sunny/workspace/team_slate/app/models/visit.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          null
-        ],
-        "branches": {}
       },
       "/Users/sunny/workspace/team_slate/app/controllers/lighthouses_controller.rb": {
         "lines": [
@@ -842,8 +1019,8 @@
           1,
           null,
           1,
-          1,
-          1,
+          4,
+          4,
           null,
           null,
           1,
@@ -945,70 +1122,76 @@
           }
         }
       },
-      "/Users/sunny/workspace/team_slate/app/models/wishlist_item.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null
-        ],
-        "branches": {}
-      },
-      "/Users/sunny/workspace/team_slate/app/controllers/wishlist_items_controller.rb": {
+      "/Users/sunny/workspace/team_slate/app/controllers/hunt_controller.rb": {
         "lines": [
           1,
           1,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
           null,
           1,
           2,
-          2,
-          2,
           null,
-          null,
-          1,
-          1,
-          null,
-          1,
-          2,
           2,
           1,
           1,
           null,
+          null,
           1,
           null,
           null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
           null,
           null,
           null
         ],
         "branches": {
-          "[:unless, 0, 6, 6, 6, 119]": {
-            "[:else, 1, 6, 6, 6, 119]": 1,
-            "[:then, 2, 6, 6, 6, 55]": 1
+          "[:if, 0, 22, 4, 29, 7]": {
+            "[:then, 1, 23, 6, 25, 12]": 1,
+            "[:else, 2, 27, 6, 28, 12]": 1
+          }
+        }
+      },
+      "/Users/sunny/workspace/team_slate/app/controllers/vendors/sessions_controller.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          3,
+          null,
+          3,
+          null,
+          3,
+          null,
+          null,
+          null
+        ],
+        "branches": {
+          "[:if, 0, 4, 4, 4, 38]": {
+            "[:then, 1, 4, 4, 4, 19]": 1,
+            "[:else, 2, 4, 4, 4, 38]": 2
           },
-          "[:if, 3, 15, 8, 20, 11]": {
-            "[:then, 4, 16, 10, 17, 69]": 1,
-            "[:else, 5, 19, 10, 19, 73]": 1
+          "[:if, 3, 8, 6, 8, 63]": {
+            "[:then, 4, 8, 6, 8, 40]": 3,
+            "[:else, 5, 8, 6, 8, 63]": 0
           }
         }
       },
@@ -1076,157 +1259,25 @@
           }
         }
       },
-      "/Users/sunny/workspace/team_slate/app/controllers/lighthouse_controller.rb": {
+      "/Users/sunny/workspace/team_slate/app/controllers/cart_items_controller.rb": {
         "lines": [
-          null,
-          null,
           1,
           1,
-          null,
-          1,
-          8,
-          8,
-          null,
-          8,
-          null,
-          8,
-          5,
-          null,
-          1,
-          null,
-          1,
-          null,
-          1,
-          null,
-          1,
-          null,
-          null,
-          null,
-          8,
-          null,
-          null,
-          1,
-          3,
-          null,
-          3,
-          1,
-          1,
-          null,
-          null,
-          2,
-          2,
-          null,
-          null,
-          null,
-          null,
-          null,
           null,
           1,
           2,
           2,
-          null,
-          null,
           2,
-          null,
           2,
-          null,
-          null,
-          null,
-          1,
-          2,
-          null,
-          null,
-          null,
-          1,
           2,
           2,
           null,
           null,
-          2,
-          null,
-          2,
           1,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          1,
-          2,
-          2,
-          null,
-          2,
-          1,
-          1,
-          null,
-          1,
-          null,
-          null,
-          2,
-          null,
-          null
-        ],
-        "branches": {
-          "[:if, 0, 10, 4, 10, 108]": {
-            "[:then, 1, 10, 4, 10, 74]": 1,
-            "[:else, 2, 10, 4, 10, 108]": 7
-          },
-          "[:if, 3, 12, 4, 23, 7]": {
-            "[:then, 4, 13, 6, 22, 9]": 5,
-            "[:else, 5, 12, 4, 23, 7]": 3
-          },
-          "[:case, 6, 13, 6, 22, 9]": {
-            "[:when, 7, 15, 8, 15, 54]": 1,
-            "[:when, 8, 17, 8, 17, 55]": 1,
-            "[:when, 9, 19, 8, 19, 53]": 1,
-            "[:when, 10, 21, 8, 21, 54]": 1,
-            "[:else, 11, 13, 6, 22, 9]": 1
-          },
-          "[:if, 12, 31, 4, 34, 7]": {
-            "[:then, 13, 32, 6, 33, 38]": 1,
-            "[:else, 14, 31, 4, 34, 7]": 2
-          },
-          "[:if, 15, 67, 4, 72, 7]": {
-            "[:then, 16, 68, 6, 68, 100]": 1,
-            "[:else, 17, 70, 6, 71, 24]": 1
-          },
-          "[:if, 18, 79, 4, 84, 7]": {
-            "[:then, 19, 80, 6, 81, 53]": 1,
-            "[:else, 20, 83, 6, 83, 49]": 1
-          }
-        }
-      },
-      "/Users/sunny/workspace/team_slate/app/models/plan_visit.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
           1,
           1,
           1,
           null,
-          1,
           null
         ],
         "branches": {}
@@ -1296,6 +1347,6 @@
         "branches": {}
       }
     },
-    "timestamp": 1746629738
+    "timestamp": 1746669252
   }
 }
