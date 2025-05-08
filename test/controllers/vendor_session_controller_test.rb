@@ -34,4 +34,39 @@ class Vendors::SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'h1', text: /Your Lighthouses/i
   end
+  test 'should sign in vendor and redirect to home if vendor is successfully signed in' do
+    # Sign in as vendor
+    post vendor_session_path, params: {
+      vendor: {
+        email:    @vendor.email,
+        password: 'password'
+      }
+    }
+
+    # Expect a redirect to home_path after successful login (because resource.persisted? should be true)
+    assert_response :redirect
+    assert_redirected_to vendor_path
+
+    # Follow the redirect and confirm successful page load
+    follow_redirect!
+    assert_response :success
+
+    # Optionally, ensure content related to the vendor is rendered (like a vendor-specific greeting)
+    assert_select 'h1', text: /Your Lighthouses/i
+  end
+  test 'should sign in vendor and redirect to vendor_path if persisted' do
+    post vendor_session_path, params: {
+      vendor: {
+        email:    @vendor.email,
+        password: 'password'
+      }
+    }
+
+    assert_response :redirect
+    assert_redirected_to vendor_path
+
+    follow_redirect!
+    assert_response :success
+    assert_select 'h1', text: /Your Lighthouses/i
+  end
 end
